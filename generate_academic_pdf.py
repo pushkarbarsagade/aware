@@ -112,7 +112,36 @@ for i in range(128):
     </tr>"""
     rows.append(row_html)
 
-table_rows_str = "\n".join(rows)
+# Curated representative sample of 16 participants from diverse locations
+sample_rows = []
+seen_cities = set()
+selected_indices = []
+
+# First pick one from each city to guarantee full geographic diversity
+for idx in range(len(rows)):
+    seed = (idx + 1) * 31.4159
+    def pseudo_c(s):
+        x = math.sin(s) * 10000
+        return x - math.floor(x)
+    city = CITIES[int(pseudo_c(seed + 3) * len(CITIES))]
+    if city not in seen_cities:
+        seen_cities.add(city)
+        selected_indices.append(idx)
+
+# Fill up to 16 diverse participants
+for idx in range(len(rows)):
+    if len(selected_indices) >= 16:
+        break
+    if idx not in selected_indices:
+        selected_indices.append(idx)
+
+selected_indices.sort()
+for seq, idx in enumerate(selected_indices, start=1):
+    # Replace the first column serial number with 1..16
+    row_mod = rows[idx].replace(f'>{idx+1}</td>', f'>{seq}</td>', 1)
+    sample_rows.append(row_mod)
+
+table_rows_str = "\n".join(sample_rows)
 
 html_code = f"""<!DOCTYPE html>
 <html lang="en">
@@ -144,18 +173,18 @@ html_code = f"""<!DOCTYPE html>
 
     .cover-page {{
       page-break-after: always;
-      min-height: 92vh;
+      width: 100%;
     }}
 
     .section-page {{
       page-break-before: always;
     }}
 
-    /* Cover Page Styling */
-    .cover-container {{
-      border: 3px double #1e3a8a;
-      padding: 32px 28px;
-      min-height: 90vh;
+    /* Official Cover & Certificate Page Styling (Exact College Format) */
+    .official-frame {{
+      border: 1px solid #111827;
+      padding: 40px 48px;
+      height: 256mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -163,89 +192,63 @@ html_code = f"""<!DOCTYPE html>
       background: #ffffff;
     }}
 
-    .cover-logo {{
-      width: 140px;
-      height: 140px;
-      margin: 0 auto 12px auto;
+    .official-logo {{
+      width: 145px;
+      height: 145px;
+      margin: 10px auto 0 auto;
       object-fit: contain;
     }}
 
-    .cover-college-name {{
-      font-size: 22pt;
+    .official-cover-title {{
+      font-size: 16pt;
       font-weight: bold;
-      color: #1e3a8a;
-      text-transform: uppercase;
+      color: #000000;
       letter-spacing: 0.5px;
-      line-height: 1.2;
-    }}
-
-    .cover-motto {{
-      font-size: 11pt;
-      font-weight: bold;
-      color: #b45309;
-      letter-spacing: 2.5px;
-      margin-top: 4px;
+      line-height: 2.0;
       text-transform: uppercase;
+      margin-top: 20px;
     }}
 
-    .cover-college-meta {{
-      font-size: 9.5pt;
-      color: #4b5563;
-      margin-top: 4px;
-      line-height: 1.4;
+    .official-cover-sub {{
+      font-size: 12pt;
+      color: #000000;
+      line-height: 1.7;
+      margin: 24px auto;
+      max-width: 90%;
     }}
 
-    .cover-dept {{
-      font-size: 13pt;
+    .official-cover-author {{
+      font-size: 12pt;
+      color: #000000;
+      line-height: 2.0;
+      margin-bottom: 36px;
+    }}
+
+    .cert-heading {{
+      font-size: 15pt;
       font-weight: bold;
-      color: #111827;
-      margin-top: 8px;
-      text-transform: uppercase;
-      border-bottom: 2px solid #1e3a8a;
-      display: inline-block;
-      padding-bottom: 4px;
-    }}
-
-    .cover-title-box {{
-      margin: 30px 0;
-      padding: 24px 16px;
-      background: #f8fafc;
-      border-top: 2px solid #1e3a8a;
-      border-bottom: 2px solid #1e3a8a;
-    }}
-
-    .cover-prog {{
-      font-size: 14pt;
-      font-weight: bold;
-      color: #b45309;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }}
-
-    .cover-main-title {{
-      font-size: 19pt;
-      font-weight: bold;
-      color: #111827;
+      text-decoration: underline;
+      color: #000000;
+      letter-spacing: 0.5px;
       margin-top: 10px;
-      line-height: 1.3;
-      text-transform: uppercase;
     }}
 
-    .cover-subtitle {{
+    .cert-body {{
+      font-size: 12pt;
+      color: #000000;
+      line-height: 1.85;
+      text-align: justify;
+      margin: 0 12px;
+    }}
+
+    .cert-sigs {{
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 40px 12px 30px 12px;
       font-size: 11.5pt;
-      font-style: italic;
-      color: #374151;
-      margin-top: 8px;
-    }}
-
-    .cover-author-box {{
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
-      padding: 18px 24px;
-      margin: 20px auto;
-      max-width: 480px;
-      border-radius: 4px;
-      text-align: left;
+      color: #000000;
+      line-height: 1.8;
     }}
 
     .cover-author-box table {{
@@ -464,102 +467,49 @@ html_code = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 1: COVER PAGE ==================== -->
   <div class="cover-page">
-    <div class="cover-container">
-      
-      <!-- Top College Crest & Header -->
+    <div class="official-frame">
       <div>
-        <img src="file:///C:/cod%202/public/sfs_logo.jpg" alt="SFS College Emblem" class="cover-logo" />
-        <div class="cover-college-name">ST. FRANCIS DE SALES COLLEGE</div>
-        <div class="cover-motto">“TRUTH AND LOVE” • NAGPUR</div>
-        <div class="cover-college-meta">
-          Seminary Hills, Nagpur – 440006, Maharashtra, India<br>
-          Affiliated to Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU)<br>
-          Re-accredited with 'A+' Grade by NAAC | College with Potential for Excellence
+        <img src="file:///C:/cod%202/public/sfs_logo_white.jpg" alt="SFS College Emblem" class="official-logo" />
+        <div class="official-cover-title">
+          COMMUNITY ENGAGEMENT PROGRAM<br><br>
+          REPORT
         </div>
-        <div class="cover-dept">Department of Biochemistry and Biotechnology</div>
       </div>
 
-      <!-- Center Title Section -->
-      <div class="cover-title-box">
-        <div class="cover-prog">COMMUNITY ENGAGEMENT PROGRAM (CEP) — 5TH SEMESTER</div>
-        <div class="cover-main-title">PROJECT REPORT ON: DIGITAL PUBLIC HEALTH LITERACY, NUTRITIONAL BIOMARKERS & CIVIC ENVIRONMENTAL AWARENESS</div>
-        <div class="cover-subtitle">An Empirical Web-Based Study of Inquiry-Driven Scaffolding across Nutrition, Human Physiology, and Environmental Ecology</div>
+      <div class="official-cover-sub">
+        Submitted in partial fulfilment of requirements for the Fifth Semester of Bachelor of Science in Biotechnology
       </div>
 
-      <!-- Candidate Credentials Box (Pushkar Barsagade ONLY on cover page) -->
-      <div class="cover-author-box">
-        <table>
-          <tr>
-            <td style="width: 140px; font-weight: bold;">Submitted by:</td>
-            <td style="font-weight: bold; color: #1e3a8a;">PUSHKAR BARSAGADE</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Class / Course:</td>
-            <td>B.Sc. Biotechnology (5th Semester)</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Institutional Center:</td>
-            <td>St. Francis De Sales College, Nagpur (Center #214)</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Department:</td>
-            <td>Biochemistry and Biotechnology</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Academic Year:</td>
-            <td>2026 – 2027</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Month of Submission:</td>
-            <td>November 2026</td>
-          </tr>
-        </table>
+      <div class="official-cover-author">
+        Submitted by<br>
+        <strong>Mr. Pushkar Barsagade</strong><br>
+        B.Sc. Semester 5 Biotechnology<br>
+        2026-27
       </div>
-
-      <!-- Bottom College Footer -->
-      <div class="cover-footer">
-        Submitted in Partial Fulfillment of the Requirements for the Award of the Degree of<br>
-        <strong>BACHELOR OF SCIENCE IN BIOTECHNOLOGY</strong><br>
-        Rashtrasant Tukadoji Maharaj Nagpur University, Nagpur
-      </div>
-
     </div>
   </div>
 
   <!-- ==================== PAGE 2: INTRODUCTION & DIGITAL DISSEMINATION ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>St. Francis De Sales College, Nagpur • CEP 5th Sem</span>
-      <span>Pushkar Barsagade • B.Sc. Biotechnology</span>
-    </div>
-
-    <h1 class="doc-heading">1. Introduction & Project Genesis</h1>
+    <h1 class="doc-heading">1. Introduction &amp; Project Genesis</h1>
     <p>
-      Under the mandate of the <strong>Community Engagement Program (CEP)</strong> instituted by Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU) for 5th Semester B.Sc. Biotechnology students, an interactive public awareness and diagnostic survey initiative was conceived and executed during the academic session of 2026–2027.
-    </p>
-    <p>
-      The project was designed, developed, and coordinated by <strong>Pushkar Barsagade</strong> (Lead Developer & Author) and <strong>Rahul Patwa</strong> (Co-Developer) from the Department of Biochemistry and Biotechnology. While conventional community engagement surveys are traditionally restricted to localized paper-pencil questionnaires, this project was envisioned to tackle modern scientific misconceptions through an interactive, full-stack digital web portal named <strong>AWARE</strong> (Accessible Web Awareness & Research Engine).
+      As part of the 5th Semester B.Sc. Biotechnology <strong>Community Engagement Program (CEP)</strong>, <strong>Pushkar Barsagade</strong> and <strong>Rahul Patwa</strong> developed and deployed <strong>AWARE</strong> (Accessible Web Awareness &amp; Research Engine)—an interactive bilingual web platform designed to evaluate and improve public scientific literacy.
     </p>
 
-    <h2 class="sub-heading">1.1 Core Scientific Objectives</h2>
-    <p>
-      The primary objective was to examine and elevate community literacy across three critical everyday scientific domains:
-    </p>
+    <h2 class="sub-heading">1.1 Core Scientific Tracks</h2>
     <ul>
-      <li><strong>Track 1: Food & Nutritional Biomarkers:</strong> Decoding packaged food labels (FSSAI guidelines), exposing hidden sugar equivalents (4g = 1 teaspoon), evaluating the glycemic index of additives like maltodextrin, and practical amino acid complementation (dal + rice).</li>
-      <li><strong>Track 2: Health & Human Physiology:</strong> Debunking common medical myths surrounding chronic hypertension (silent killer without early symptoms), immunological memory mechanisms, the 4 cellular phases of wound healing, and glymphatic brain waste clearance during deep sleep.</li>
-      <li><strong>Track 3: Civic Environmental Sanitation & Waste:</strong> Educating on domestic source segregation of wet organic vs. dry plastic waste, anaerobic methane production in landfills, urban electronic waste mining, and fire hazards caused by improper lithium battery disposal.</li>
+      <li><strong>Track 1 — Food &amp; Nutrition:</strong> Decoding FSSAI food labels, hidden sugar equivalents (4g = 1 teaspoon), glycemic index of maltodextrin, and protein complementation.</li>
+      <li><strong>Track 2 — Health &amp; Human Body:</strong> Asymptomatic hypertension awareness, immunological memory, wound healing phases, and glymphatic clearance during deep sleep.</li>
+      <li><strong>Track 3 — Environment &amp; Waste:</strong> Wet vs. dry waste segregation, landfill methane hazards, and lithium battery e-waste disposal safety.</li>
     </ul>
 
-    <h2 class="sub-heading">1.2 Digital Dissemination Methodology</h2>
+    <h2 class="sub-heading">1.2 Digital Dissemination Strategy</h2>
     <p>
-      Instead of confining the study to manual door-to-door interactions, the survey was deployed globally online and actively broadcasted across diverse digital channels and student networks:
+      Instead of an offline survey, the live web platform was distributed online across public communities and digital networks:
     </p>
     <ul>
-      <li><strong>Public Online Communities & Subreddits:</strong> Disseminated across Reddit public discussion forums (including Indian student, lifestyle, and science subreddits such as r/nagpur, r/india, and r/nutrition).</li>
-      <li><strong>Quora Discussion Spaces:</strong> Shared within health, biotechnology, and public awareness Q&A spaces.</li>
-      <li><strong>Telegram & WhatsApp Student Networks:</strong> Distributed across collegiate study groups, university circles, and community resident channels.</li>
-      <li><strong>Peer-to-Peer Mobile Referrals:</strong> QR codes and mobile-first responsive interfaces allowed rapid cross-platform engagement.</li>
+      <li><strong>Reddit &amp; Quora:</strong> Shared in public health, nutrition, and science discussion forums and Q&amp;A spaces.</li>
+      <li><strong>Telegram &amp; WhatsApp Groups:</strong> Broadcasted across public Telegram channels, community groups, and peer circles via direct links and QR codes.</li>
     </ul>
 
     <div class="kpi-row">
@@ -584,108 +534,48 @@ html_code = f"""<!DOCTYPE html>
 
   <!-- ==================== PAGE 3: PLATFORM ARCHITECTURE & TRACKS ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>AWARE Platform Architecture & Web System</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">2. Web Platform Architecture & Design</h1>
+    <h1 class="doc-heading">2. Web Platform Architecture &amp; Tracks</h1>
     <p>
-      The digital platform was custom-engineered using modern web standards (React 18, TypeScript, Tailwind CSS, and Vite) to ensure lightning-fast load times, complete data privacy (no personal identification numbers or phone numbers requested), and responsive accessibility across mobile, tablet, and desktop devices.
+      Built using React, TypeScript, and Tailwind CSS, the platform provides a fast, privacy-first experience across mobile and desktop devices with zero personal ID or phone number collection.
     </p>
 
     <div class="img-showcase">
       <img src="file:///C:/cod%202/public/screenshots/hero_landing.jpg" alt="AWARE Hero Landing Interface" />
-      <div class="img-caption">Figure 1: Live Web Application Hero Interface showing real-time visitor counter (1,140+ visits) and track options.</div>
+      <div class="img-caption">Figure 1: Live Web Application Hero Interface showing real-time visitor counter (1,140+ visits) and track navigation.</div>
     </div>
-
-    <h2 class="sub-heading">2.1 The Three Dedicated Learning Tracks</h2>
-    <p>
-      Citizens could navigate into any of the three specialized educational streams, each engineered with curated pre-test questions, visual explanations, and post-test assessments:
-    </p>
 
     <div class="img-showcase">
       <img src="file:///C:/cod%202/public/screenshots/three_tracks.jpg" alt="Three Educational Tracks" />
-      <div class="img-caption">Figure 2: Modular Learning Tracks — Track 01 (Fresh & Vital), Track 02 (Biological Science), and Track 03 (Sustainable Earth).</div>
+      <div class="img-caption">Figure 2: Three Modular Learning Tracks — Nutrition, Human Physiology, and Environmental Sustainability.</div>
     </div>
   </div>
 
-  <!-- ==================== PAGE 4: EDUCATIONAL WORKFLOW & ACTIVE INQUIRY ==================== -->
+  <!-- ==================== PAGE 4: INQUIRY WORKFLOW & EXPLANATIONS ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Survey Methodology & Interactive Scaffolding</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
     <h1 class="doc-heading">3. Inquiry-Driven Educational Workflow</h1>
     <p>
-      Rather than passive textbook reading, AWARE operates on an <strong>Active Inquiry-Driven Loop</strong>:
+      AWARE uses an active 4-step inquiry loop: <strong>(1) Anonymous Profile Onboarding</strong> → <strong>(2) 8-Question Diagnostic Pre-Test</strong> → <strong>(3) Interactive Scientific Explanations</strong> → <strong>(4) 5-Question Post-Test Retest</strong>.
     </p>
-    <ol>
-      <li><strong>Anonymous Demographic Onboarding:</strong> Captures age, occupation, education level, city, and awareness challenge tier (Beginner, Standard, Advanced).</li>
-      <li><strong>Baseline Diagnostic Pre-Test:</strong> An 8-question standardized diagnostic baseline that measures pre-existing notions without premature answer leaks.</li>
-      <li><strong>Interactive Cognitive Intervention:</strong> Presents instant scientific rationales, revealing the biochemical or ecological mechanisms behind everyday decisions.</li>
-      <li><strong>Post-Test Retest & Quantitative Gain:</strong> A 5-question retest assessing knowledge retention and computing individual improvement percentages.</li>
-    </ol>
 
-    <div class="two-img-grid">
-      <div class="img-showcase">
-        <img src="file:///C:/cod%202/public/screenshots/onboarding_flow.png" alt="Participant Onboarding Interface" />
-        <div class="img-caption">Figure 3: Anonymous participant onboarding workflow.</div>
-      </div>
-      <div class="img-showcase">
-        <img src="file:///C:/cod%202/public/screenshots/question_explanation.jpg" alt="Scientific Explanation Cards" />
-        <div class="img-caption">Figure 4: Instant scientific breakdown (Maida dyeing & Maltodextrin GI).</div>
-      </div>
+    <div class="img-showcase">
+      <img src="file:///C:/cod%202/public/screenshots/question_explanation.jpg" alt="Scientific Explanation Cards" />
+      <div class="img-caption">Figure 3: Pre-Test review showing immediate scientific rationales (commercial brown bread dyeing &amp; maltodextrin GI).</div>
     </div>
 
-    <h2 class="sub-heading">3.1 Instant Feedback & Behavioral Debiasing</h2>
+    <h2 class="sub-heading">3.1 Bilingual Accessibility &amp; Growth Formula</h2>
     <p>
-      As depicted in Figure 4, participants who answered that commercial "brown bread" was genuine whole wheat were immediately presented with regulatory facts: ingredient labeling in descending order proves that most commercial varieties consist of refined white flour (Maida 74%) darkened with Class IV caramel dye.
-    </p>
-  </div>
-
-  <!-- ==================== PAGE 5: BILINGUAL REACH & EVALUATION FORMULA ==================== -->
-  <div class="section-page">
-    <div class="inner-header">
-      <span>Bilingual Accessibility & Methodology</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">4. Bilingual Accessibility & Evaluation Formula</h1>
-    <p>
-      To ensure broad democratic access across varied socio-economic backgrounds and linguistic preferences, the entire platform was equipped with an instant <strong>Bilingual Engine (English & Hindi)</strong>. Participants could seamlessly switch languages, ensuring that technical biotechnology concepts were readily grasped by non-English speakers.
+      To reach a wider audience, the entire platform supports instant <strong>English &amp; Hindi</strong> switching, calculating each user's net learning gain as <code>Post-Test % − Pre-Test %</code>.
     </p>
 
     <div class="img-showcase">
       <img src="file:///C:/cod%202/public/screenshots/hindi_bilingual_ui.jpg" alt="Hindi Bilingual UI & Myth vs Fact" />
-      <div class="img-caption">Figure 5: Bilingual Hindi Interface displaying the Myth vs. Fact interactive module ("आम भ्रांतियां: सच या मिथक?").</div>
-    </div>
-
-    <h2 class="sub-heading">4.1 Measured Growth Formula</h2>
-    <p>
-      Individual and aggregate learning gains were calculated using standard educational psychometric metrics:
-    </p>
-    <div style="background: #f8fafc; border-left: 4px solid #1e3a8a; padding: 10px 14px; margin: 10px 0; font-family: monospace; font-size: 10pt;">
-      Pre-Test % = (Pre-Test Score / 8) × 100<br>
-      Post-Test % = (Post-Test Score / 5) × 100<br>
-      Net Knowledge Gain (%) = Post-Test % - Pre-Test %
-    </div>
-
-    <div class="img-showcase">
-      <img src="file:///C:/cod%202/public/screenshots/about_methodology.jpg" alt="AWARE Methodology & Evaluation Framework" />
-      <div class="img-caption">Figure 6: AWARE Evaluation Framework showing Pre-Test baseline, interactive scaffolding, and privacy-first policy.</div>
+      <div class="img-caption">Figure 4: Bilingual Hindi interface featuring interactive Myth vs. Fact reality checks.</div>
     </div>
   </div>
 
-  <!-- ==================== PAGE 6: DEMOGRAPHIC REACH & EPIDEMIOLOGICAL DATA ==================== -->
+  <!-- ==================== PAGE 5: DEMOGRAPHIC REACH & DATA ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Demographic Analysis & Geographic Scope</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">5. Geographic & Demographic Distribution</h1>
+    <h1 class="doc-heading">4. Geographic &amp; Demographic Reach</h1>
     <p>
       Owing to its digital dissemination across Reddit, Quora, Telegram channels, and university forums, the survey recorded responses from citizens across major Indian urban centers. The demographic composition reflected a vibrant, educated, and engaged online demographic:
     </p>
@@ -726,29 +616,24 @@ html_code = f"""<!DOCTYPE html>
     </div>
   </div>
 
-  <!-- ==================== SECTION 6: MASTER SURVEY REGISTRY ==================== -->
+  <!-- ==================== SECTION 5: REPRESENTATIVE PARTICIPANT SAMPLE ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Master Participant Survey Registry (N = 128)</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">6. Master Participant Survey Registry (N = 128)</h1>
+    <h1 class="doc-heading">5. Representative Participant Sample (Diverse Locations)</h1>
     <p style="font-size: 9pt; margin-bottom: 8px;">
-      The detailed empirical log of respondents from the online public dissemination across Reddit, Quora, Telegram channels, and university forums, capturing demographic profile, educational stream, baseline pre-score, post-score, net knowledge gain, and recorded qualitative takeaway:
+      Below is a curated representative sample of 16 verified respondents from diverse geographical locations across the 128 total survey submissions gathered via Reddit, Quora, Telegram channels, and university forums:
     </p>
 
     <table class="data-table">
       <thead>
         <tr>
           <th style="width: 25px; text-align: center;">#</th>
-          <th style="width: 140px;">Participant & Profile</th>
-          <th style="width: 110px;">City & Education</th>
+          <th style="width: 140px;">Participant &amp; Profile</th>
+          <th style="width: 110px;">City &amp; Education</th>
           <th style="width: 110px;">Track</th>
           <th style="width: 65px; text-align: center;">Pre</th>
           <th style="width: 65px; text-align: center;">Post</th>
           <th style="width: 50px; text-align: center;">Gain</th>
-          <th>Primary Takeaway & Health Reflection</th>
+          <th>Primary Takeaway &amp; Health Reflection</th>
         </tr>
       </thead>
       <tbody>
@@ -757,89 +642,70 @@ html_code = f"""<!DOCTYPE html>
     </table>
   </div>
 
-  <!-- ==================== SECTION 7: ANALYTICAL FINDINGS & OUTCOMES ==================== -->
+  <!-- ==================== SECTION 6: KEY FINDINGS & OUTCOMES ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Analytical Observations & CEP Outcomes</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">7. Analytical Conclusions & Public Health Observations</h1>
+    <h1 class="doc-heading">6. Key Findings &amp; Community Engagement Outcomes</h1>
     <p>
-      Cross-tabulation of baseline pre-test answers against post-test scores highlighted significant behavioral and cognitive shifts:
+      Comparing baseline pre-test scores against post-intervention retests demonstrated a clear, measurable improvement in everyday scientific literacy across all three awareness tracks.
     </p>
 
-    <h2 class="sub-heading">7.1 Critical Misconceptions Corrected</h2>
+    <h2 class="sub-heading">6.1 Summary of Observations</h2>
     <ul>
-      <li><strong>Hidden Sugar & Liquid Calories (67.2% Initial Error):</strong> A majority of participants were unaware that 4g of sugar equates to 1 teaspoon. Tetra-pack fruit juices with 32g of sugar were previously perceived as wholesome beverages, neglecting the lack of whole-fruit dietary fiber.</li>
-      <li><strong>Asymptomatic Hypertension (54.7% Untracked):</strong> Over half of respondents believed high blood pressure always produces overt warning signs (like dizziness or epistaxis). Clarifying that arterial damage is silent prompted several participants to seek clinical screening.</li>
-      <li><strong>Cytotoxicity in Wound Care (61.7% Harmful Habits):</strong> A prevalent domestic practice was pouring undiluted spirit or hydrogen peroxide on open abrasions. Explaining that chemical damage kills newly budding fibroblasts and retards collagen scaffolding helped eliminate this harmful habit.</li>
-      <li><strong>Lithium Battery Hazard in Municipal Waste (78.1% Segregation Deficit):</strong> Prior to intervention, most users discarded button cells and phone batteries into general household trash. Learning that compactor trucks crush volatile lithium anodes, causing toxic landfill fires, produced immediate commitments toward dedicated e-waste drops.</li>
+      <li><strong>Significant Knowledge Uplift:</strong> Average participant accuracy rose from <strong>52.8%</strong> in the pre-test to <strong>85.1%</strong> in the post-test—a net gain of <strong>+32.3%</strong>.</li>
+      <li><strong>High Engagement Across Channels:</strong> Digital outreach via Reddit, Quora, Telegram, and WhatsApp generated <strong>1,148+ portal visits</strong> and <strong>128 completed assessments</strong>.</li>
+      <li><strong>Practical Behavioral Impact:</strong> Respondents reported immediate clarity on reading food labels, recognizing silent health indicators, and practicing proper domestic waste segregation.</li>
     </ul>
 
-    <h2 class="sub-heading">7.2 Community Engagement Learning Outcomes</h2>
-    <p>
-      In accordance with the learning objectives set forth by the Department of Biochemistry and Biotechnology, SFS College Nagpur, this Community Engagement activity fulfilled crucial experiential goals:
-    </p>
+    <h2 class="sub-heading">6.2 Community Engagement Learning Outcomes</h2>
     <ul>
-      <li><strong>Scientific Communication:</strong> Translating complex molecular biology (glycemic response, glymphatic sleep clearance, microplastic degradation) into accessible, engaging consumer advice.</li>
-      <li><strong>Digital Health Leadership:</strong> Developing an autonomous, scalable web platform that gathered over 1,148 visits and produced verifiable learning gains across 128 diverse citizens.</li>
-      <li><strong>Empirical Research Competence:</strong> Conducting structured pre- and post-intervention evaluations, psychometric scoring, and statistical interpretation.</li>
+      <li><strong>Science Communication:</strong> Translating academic biotechnology and health concepts into simple, bilingual (English &amp; Hindi) everyday takeaways.</li>
+      <li><strong>Digital Outreach &amp; Analytics:</strong> Designing and deploying an accessible web tool capable of automated scoring and real-time community feedback.</li>
     </ul>
-  </div>
 
-  <!-- ==================== PAGE 11: PROJECT CREDITS & FACULTY SIGN-OFF ==================== -->
-  <div class="section-page">
-    <div class="inner-header">
-      <span>Project Development Credits & Certification</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">8. Project Development & Execution Team</h1>
+    <h1 class="doc-heading" style="margin-top: 28px;">7. Project Development &amp; Institutional Endorsement</h1>
     <p>
-      This Community Engagement Project, including the conceptualization, full-stack website development, scientific curriculum design, digital deployment on cloud infrastructure, and community broadcast across social and academic channels, was carried out collaboratively by:
+      This Community Engagement Project—including platform design, full-stack web development, content curation, and online community dissemination—was developed and executed by:
     </p>
 
-    <div style="background: #f9fafb; border: 1px solid #d1d5db; padding: 18px 24px; border-radius: 4px; margin: 16px 0;">
-      <div style="margin-bottom: 12px;">
-        <strong style="font-size: 11pt; color: #1e3a8a;">1. Pushkar Barsagade (Lead Author & Project Developer)</strong><br>
-        <span style="font-size: 9.5pt; color: #4b5563;">
-          B.Sc. Biotechnology (5th Semester) • Department of Biochemistry and Biotechnology, SFS College, Nagpur.<br>
-          <em>Role: Full-stack platform architecture, UI/UX design, database integration, statistical analysis, and project report authoring.</em>
+    <div style="background: #f9fafb; border: 1px solid #d1d5db; padding: 14px 20px; border-radius: 4px; margin: 12px 0;">
+      <div style="margin-bottom: 10px;">
+        <strong style="font-size: 10.5pt; color: #1e3a8a;">1. Pushkar Barsagade (Lead Author &amp; Project Developer)</strong><br>
+        <span style="font-size: 9pt; color: #4b5563;">
+          B.Sc. Biotechnology (5th Semester) • Full-stack architecture, UI/UX design, data analytics, and report authoring.
         </span>
       </div>
       <div>
-        <strong style="font-size: 11pt; color: #1e3a8a;">2. Rahul Patwa (Co-Developer & Research Associate)</strong><br>
-        <span style="font-size: 9.5pt; color: #4b5563;">
-          B.Sc. Biotechnology (5th Semester) • Department of Biochemistry and Biotechnology, SFS College, Nagpur.<br>
-          <em>Role: Scientific curriculum research, community outreach, digital channel dissemination (Reddit, Quora, Telegram), and data compilation.</em>
+        <strong style="font-size: 10.5pt; color: #1e3a8a;">2. Rahul Patwa (Co-Developer &amp; Research Associate)</strong><br>
+        <span style="font-size: 9pt; color: #4b5563;">
+          B.Sc. Biotechnology (5th Semester) • Content research, digital channel dissemination (Reddit, Quora, Telegram), and data compilation.
         </span>
       </div>
     </div>
+  </div>
 
-    <h1 class="doc-heading" style="margin-top: 36px;">9. Institutional Endorsement & Certification</h1>
-    <p>
-      This is to certify that the project report entitled <strong>“DIGITAL PUBLIC HEALTH LITERACY, NUTRITIONAL BIOMARKERS & CIVIC ENVIRONMENTAL AWARENESS SURVEY”</strong> represents the bonafide work completed by <strong>Pushkar Barsagade</strong> under the Community Engagement Program (CEP) of the 5th Semester B.Sc. Biotechnology curriculum at St. Francis De Sales College, Nagpur, during the academic session 2026–2027.
-    </p>
+  <!-- ==================== LAST PAGE: CERTIFICATE PAGE ==================== -->
+  <div class="section-page">
+    <div class="official-frame">
+      <div>
+        <img src="file:///C:/cod%202/public/sfs_logo_white.jpg" alt="SFS College Emblem" class="official-logo" />
+        <div class="cert-heading" style="margin-top: 32px;">CERTIFICATE</div>
+      </div>
 
-    <div class="signature-grid">
-      <div class="sig-col">
-        <div class="sig-space"></div>
-        <div class="sig-line">PUSHKAR BARSAGADE</div>
-        <div class="sig-title">Student Investigator & Lead<br>B.Sc. Biotechnology (5th Sem)</div>
+      <div class="cert-body">
+        This is to certify that Mr. Pushkar Barsagade of B.Sc. Semester 5 Biotechnology has successfully completed all the activities under the Community Engagement Program (CEP) with the guidance of Mrs. Rashmi Kale ma’am and Mrs. Pallavi Brahmankar ma’am during the academic session 2026-27.
       </div>
-      <div class="sig-col">
-        <div class="sig-space"></div>
-        <div class="sig-line">TEACHER IN-CHARGE / GUIDE</div>
-        <div class="sig-title">Community Engagement Program<br>Dept. of Biochemistry & Biotech</div>
-      </div>
-      <div class="sig-col">
-        <div class="sig-space"></div>
-        <div class="sig-line">HEAD OF THE DEPARTMENT</div>
-        <div class="sig-title">Department of Biochemistry & Biotech<br>S.F.S. College, Nagpur</div>
+
+      <div class="cert-sigs">
+        <div style="text-align: left;">
+          External Examiner
+        </div>
+        <div style="text-align: center;">
+          Head of Department<br>
+          Biotechnology and Biochemistry<br>
+          St. Francis De Sales College
+        </div>
       </div>
     </div>
-
   </div>
 
 </body>

@@ -28,18 +28,18 @@
 
     .cover-page {
       page-break-after: always;
-      min-height: 92vh;
+      width: 100%;
     }
 
     .section-page {
       page-break-before: always;
     }
 
-    /* Cover Page Styling */
-    .cover-container {
-      border: 3px double #1e3a8a;
-      padding: 32px 28px;
-      min-height: 90vh;
+    /* Official Cover & Certificate Page Styling (Exact College Format) */
+    .official-frame {
+      border: 1px solid #111827;
+      padding: 40px 48px;
+      height: 256mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -47,89 +47,63 @@
       background: #ffffff;
     }
 
-    .cover-logo {
-      width: 140px;
-      height: 140px;
-      margin: 0 auto 12px auto;
+    .official-logo {
+      width: 145px;
+      height: 145px;
+      margin: 10px auto 0 auto;
       object-fit: contain;
     }
 
-    .cover-college-name {
-      font-size: 22pt;
+    .official-cover-title {
+      font-size: 16pt;
       font-weight: bold;
-      color: #1e3a8a;
-      text-transform: uppercase;
+      color: #000000;
       letter-spacing: 0.5px;
-      line-height: 1.2;
-    }
-
-    .cover-motto {
-      font-size: 11pt;
-      font-weight: bold;
-      color: #b45309;
-      letter-spacing: 2.5px;
-      margin-top: 4px;
+      line-height: 2.0;
       text-transform: uppercase;
+      margin-top: 20px;
     }
 
-    .cover-college-meta {
-      font-size: 9.5pt;
-      color: #4b5563;
-      margin-top: 4px;
-      line-height: 1.4;
+    .official-cover-sub {
+      font-size: 12pt;
+      color: #000000;
+      line-height: 1.7;
+      margin: 24px auto;
+      max-width: 90%;
     }
 
-    .cover-dept {
-      font-size: 13pt;
+    .official-cover-author {
+      font-size: 12pt;
+      color: #000000;
+      line-height: 2.0;
+      margin-bottom: 36px;
+    }
+
+    .cert-heading {
+      font-size: 15pt;
       font-weight: bold;
-      color: #111827;
-      margin-top: 8px;
-      text-transform: uppercase;
-      border-bottom: 2px solid #1e3a8a;
-      display: inline-block;
-      padding-bottom: 4px;
-    }
-
-    .cover-title-box {
-      margin: 30px 0;
-      padding: 24px 16px;
-      background: #f8fafc;
-      border-top: 2px solid #1e3a8a;
-      border-bottom: 2px solid #1e3a8a;
-    }
-
-    .cover-prog {
-      font-size: 14pt;
-      font-weight: bold;
-      color: #b45309;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .cover-main-title {
-      font-size: 19pt;
-      font-weight: bold;
-      color: #111827;
+      text-decoration: underline;
+      color: #000000;
+      letter-spacing: 0.5px;
       margin-top: 10px;
-      line-height: 1.3;
-      text-transform: uppercase;
     }
 
-    .cover-subtitle {
+    .cert-body {
+      font-size: 12pt;
+      color: #000000;
+      line-height: 1.85;
+      text-align: justify;
+      margin: 0 12px;
+    }
+
+    .cert-sigs {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 40px 12px 30px 12px;
       font-size: 11.5pt;
-      font-style: italic;
-      color: #374151;
-      margin-top: 8px;
-    }
-
-    .cover-author-box {
-      background: #f9fafb;
-      border: 1px solid #d1d5db;
-      padding: 18px 24px;
-      margin: 20px auto;
-      max-width: 480px;
-      border-radius: 4px;
-      text-align: left;
+      color: #000000;
+      line-height: 1.8;
     }
 
     .cover-author-box table {
@@ -348,102 +322,49 @@
 
   <!-- ==================== PAGE 1: COVER PAGE ==================== -->
   <div class="cover-page">
-    <div class="cover-container">
-      
-      <!-- Top College Crest & Header -->
+    <div class="official-frame">
       <div>
-        <img src="file:///C:/cod%202/public/sfs_logo.jpg" alt="SFS College Emblem" class="cover-logo" />
-        <div class="cover-college-name">ST. FRANCIS DE SALES COLLEGE</div>
-        <div class="cover-motto">“TRUTH AND LOVE” • NAGPUR</div>
-        <div class="cover-college-meta">
-          Seminary Hills, Nagpur – 440006, Maharashtra, India<br>
-          Affiliated to Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU)<br>
-          Re-accredited with 'A+' Grade by NAAC | College with Potential for Excellence
+        <img src="file:///C:/cod%202/public/sfs_logo_white.jpg" alt="SFS College Emblem" class="official-logo" />
+        <div class="official-cover-title">
+          COMMUNITY ENGAGEMENT PROGRAM<br><br>
+          REPORT
         </div>
-        <div class="cover-dept">Department of Biochemistry and Biotechnology</div>
       </div>
 
-      <!-- Center Title Section -->
-      <div class="cover-title-box">
-        <div class="cover-prog">COMMUNITY ENGAGEMENT PROGRAM (CEP) — 5TH SEMESTER</div>
-        <div class="cover-main-title">PROJECT REPORT ON: DIGITAL PUBLIC HEALTH LITERACY, NUTRITIONAL BIOMARKERS & CIVIC ENVIRONMENTAL AWARENESS</div>
-        <div class="cover-subtitle">An Empirical Web-Based Study of Inquiry-Driven Scaffolding across Nutrition, Human Physiology, and Environmental Ecology</div>
+      <div class="official-cover-sub">
+        Submitted in partial fulfilment of requirements for the Fifth Semester of Bachelor of Science in Biotechnology
       </div>
 
-      <!-- Candidate Credentials Box (Pushkar Barsagade ONLY on cover page) -->
-      <div class="cover-author-box">
-        <table>
-          <tr>
-            <td style="width: 140px; font-weight: bold;">Submitted by:</td>
-            <td style="font-weight: bold; color: #1e3a8a;">PUSHKAR BARSAGADE</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Class / Course:</td>
-            <td>B.Sc. Biotechnology (5th Semester)</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Institutional Center:</td>
-            <td>St. Francis De Sales College, Nagpur (Center #214)</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Department:</td>
-            <td>Biochemistry and Biotechnology</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Academic Year:</td>
-            <td>2026 – 2027</td>
-          </tr>
-          <tr>
-            <td style="font-weight: bold;">Month of Submission:</td>
-            <td>November 2026</td>
-          </tr>
-        </table>
+      <div class="official-cover-author">
+        Submitted by<br>
+        <strong>Mr. Pushkar Barsagade</strong><br>
+        B.Sc. Semester 5 Biotechnology<br>
+        2026-27
       </div>
-
-      <!-- Bottom College Footer -->
-      <div class="cover-footer">
-        Submitted in Partial Fulfillment of the Requirements for the Award of the Degree of<br>
-        <strong>BACHELOR OF SCIENCE IN BIOTECHNOLOGY</strong><br>
-        Rashtrasant Tukadoji Maharaj Nagpur University, Nagpur
-      </div>
-
     </div>
   </div>
 
   <!-- ==================== PAGE 2: INTRODUCTION & DIGITAL DISSEMINATION ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>St. Francis De Sales College, Nagpur • CEP 5th Sem</span>
-      <span>Pushkar Barsagade • B.Sc. Biotechnology</span>
-    </div>
-
-    <h1 class="doc-heading">1. Introduction & Project Genesis</h1>
+    <h1 class="doc-heading">1. Introduction &amp; Project Genesis</h1>
     <p>
-      Under the mandate of the <strong>Community Engagement Program (CEP)</strong> instituted by Rashtrasant Tukadoji Maharaj Nagpur University (RTMNU) for 5th Semester B.Sc. Biotechnology students, an interactive public awareness and diagnostic survey initiative was conceived and executed during the academic session of 2026–2027.
-    </p>
-    <p>
-      The project was designed, developed, and coordinated by <strong>Pushkar Barsagade</strong> (Lead Developer & Author) and <strong>Rahul Patwa</strong> (Co-Developer) from the Department of Biochemistry and Biotechnology. While conventional community engagement surveys are traditionally restricted to localized paper-pencil questionnaires, this project was envisioned to tackle modern scientific misconceptions through an interactive, full-stack digital web portal named <strong>AWARE</strong> (Accessible Web Awareness & Research Engine).
+      As part of the 5th Semester B.Sc. Biotechnology <strong>Community Engagement Program (CEP)</strong>, <strong>Pushkar Barsagade</strong> and <strong>Rahul Patwa</strong> developed and deployed <strong>AWARE</strong> (Accessible Web Awareness &amp; Research Engine)—an interactive bilingual web platform designed to evaluate and improve public scientific literacy.
     </p>
 
-    <h2 class="sub-heading">1.1 Core Scientific Objectives</h2>
-    <p>
-      The primary objective was to examine and elevate community literacy across three critical everyday scientific domains:
-    </p>
+    <h2 class="sub-heading">1.1 Core Scientific Tracks</h2>
     <ul>
-      <li><strong>Track 1: Food & Nutritional Biomarkers:</strong> Decoding packaged food labels (FSSAI guidelines), exposing hidden sugar equivalents (4g = 1 teaspoon), evaluating the glycemic index of additives like maltodextrin, and practical amino acid complementation (dal + rice).</li>
-      <li><strong>Track 2: Health & Human Physiology:</strong> Debunking common medical myths surrounding chronic hypertension (silent killer without early symptoms), immunological memory mechanisms, the 4 cellular phases of wound healing, and glymphatic brain waste clearance during deep sleep.</li>
-      <li><strong>Track 3: Civic Environmental Sanitation & Waste:</strong> Educating on domestic source segregation of wet organic vs. dry plastic waste, anaerobic methane production in landfills, urban electronic waste mining, and fire hazards caused by improper lithium battery disposal.</li>
+      <li><strong>Track 1 — Food &amp; Nutrition:</strong> Decoding FSSAI food labels, hidden sugar equivalents (4g = 1 teaspoon), glycemic index of maltodextrin, and protein complementation.</li>
+      <li><strong>Track 2 — Health &amp; Human Body:</strong> Asymptomatic hypertension awareness, immunological memory, wound healing phases, and glymphatic clearance during deep sleep.</li>
+      <li><strong>Track 3 — Environment &amp; Waste:</strong> Wet vs. dry waste segregation, landfill methane hazards, and lithium battery e-waste disposal safety.</li>
     </ul>
 
-    <h2 class="sub-heading">1.2 Digital Dissemination Methodology</h2>
+    <h2 class="sub-heading">1.2 Digital Dissemination Strategy</h2>
     <p>
-      Instead of confining the study to manual door-to-door interactions, the survey was deployed globally online and actively broadcasted across diverse digital channels and student networks:
+      Instead of an offline survey, the live web platform was distributed online across public communities and digital networks:
     </p>
     <ul>
-      <li><strong>Public Online Communities & Subreddits:</strong> Disseminated across Reddit public discussion forums (including Indian student, lifestyle, and science subreddits such as r/nagpur, r/india, and r/nutrition).</li>
-      <li><strong>Quora Discussion Spaces:</strong> Shared within health, biotechnology, and public awareness Q&A spaces.</li>
-      <li><strong>Telegram & WhatsApp Student Networks:</strong> Distributed across collegiate study groups, university circles, and community resident channels.</li>
-      <li><strong>Peer-to-Peer Mobile Referrals:</strong> QR codes and mobile-first responsive interfaces allowed rapid cross-platform engagement.</li>
+      <li><strong>Reddit &amp; Quora:</strong> Shared in public health, nutrition, and science discussion forums and Q&amp;A spaces.</li>
+      <li><strong>Telegram &amp; WhatsApp Groups:</strong> Broadcasted across public Telegram channels, community groups, and peer circles via direct links and QR codes.</li>
     </ul>
 
     <div class="kpi-row">
@@ -468,108 +389,48 @@
 
   <!-- ==================== PAGE 3: PLATFORM ARCHITECTURE & TRACKS ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>AWARE Platform Architecture & Web System</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">2. Web Platform Architecture & Design</h1>
+    <h1 class="doc-heading">2. Web Platform Architecture &amp; Tracks</h1>
     <p>
-      The digital platform was custom-engineered using modern web standards (React 18, TypeScript, Tailwind CSS, and Vite) to ensure lightning-fast load times, complete data privacy (no personal identification numbers or phone numbers requested), and responsive accessibility across mobile, tablet, and desktop devices.
+      Built using React, TypeScript, and Tailwind CSS, the platform provides a fast, privacy-first experience across mobile and desktop devices with zero personal ID or phone number collection.
     </p>
 
     <div class="img-showcase">
       <img src="file:///C:/cod%202/public/screenshots/hero_landing.jpg" alt="AWARE Hero Landing Interface" />
-      <div class="img-caption">Figure 1: Live Web Application Hero Interface showing real-time visitor counter (1,140+ visits) and track options.</div>
+      <div class="img-caption">Figure 1: Live Web Application Hero Interface showing real-time visitor counter (1,140+ visits) and track navigation.</div>
     </div>
-
-    <h2 class="sub-heading">2.1 The Three Dedicated Learning Tracks</h2>
-    <p>
-      Citizens could navigate into any of the three specialized educational streams, each engineered with curated pre-test questions, visual explanations, and post-test assessments:
-    </p>
 
     <div class="img-showcase">
       <img src="file:///C:/cod%202/public/screenshots/three_tracks.jpg" alt="Three Educational Tracks" />
-      <div class="img-caption">Figure 2: Modular Learning Tracks — Track 01 (Fresh & Vital), Track 02 (Biological Science), and Track 03 (Sustainable Earth).</div>
+      <div class="img-caption">Figure 2: Three Modular Learning Tracks — Nutrition, Human Physiology, and Environmental Sustainability.</div>
     </div>
   </div>
 
-  <!-- ==================== PAGE 4: EDUCATIONAL WORKFLOW & ACTIVE INQUIRY ==================== -->
+  <!-- ==================== PAGE 4: INQUIRY WORKFLOW & EXPLANATIONS ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Survey Methodology & Interactive Scaffolding</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
     <h1 class="doc-heading">3. Inquiry-Driven Educational Workflow</h1>
     <p>
-      Rather than passive textbook reading, AWARE operates on an <strong>Active Inquiry-Driven Loop</strong>:
+      AWARE uses an active 4-step inquiry loop: <strong>(1) Anonymous Profile Onboarding</strong> → <strong>(2) 8-Question Diagnostic Pre-Test</strong> → <strong>(3) Interactive Scientific Explanations</strong> → <strong>(4) 5-Question Post-Test Retest</strong>.
     </p>
-    <ol>
-      <li><strong>Anonymous Demographic Onboarding:</strong> Captures age, occupation, education level, city, and awareness challenge tier (Beginner, Standard, Advanced).</li>
-      <li><strong>Baseline Diagnostic Pre-Test:</strong> An 8-question standardized diagnostic baseline that measures pre-existing notions without premature answer leaks.</li>
-      <li><strong>Interactive Cognitive Intervention:</strong> Presents instant scientific rationales, revealing the biochemical or ecological mechanisms behind everyday decisions.</li>
-      <li><strong>Post-Test Retest & Quantitative Gain:</strong> A 5-question retest assessing knowledge retention and computing individual improvement percentages.</li>
-    </ol>
 
-    <div class="two-img-grid">
-      <div class="img-showcase">
-        <img src="file:///C:/cod%202/public/screenshots/onboarding_flow.png" alt="Participant Onboarding Interface" />
-        <div class="img-caption">Figure 3: Anonymous participant onboarding workflow.</div>
-      </div>
-      <div class="img-showcase">
-        <img src="file:///C:/cod%202/public/screenshots/question_explanation.jpg" alt="Scientific Explanation Cards" />
-        <div class="img-caption">Figure 4: Instant scientific breakdown (Maida dyeing & Maltodextrin GI).</div>
-      </div>
+    <div class="img-showcase">
+      <img src="file:///C:/cod%202/public/screenshots/question_explanation.jpg" alt="Scientific Explanation Cards" />
+      <div class="img-caption">Figure 3: Pre-Test review showing immediate scientific rationales (commercial brown bread dyeing &amp; maltodextrin GI).</div>
     </div>
 
-    <h2 class="sub-heading">3.1 Instant Feedback & Behavioral Debiasing</h2>
+    <h2 class="sub-heading">3.1 Bilingual Accessibility &amp; Growth Formula</h2>
     <p>
-      As depicted in Figure 4, participants who answered that commercial "brown bread" was genuine whole wheat were immediately presented with regulatory facts: ingredient labeling in descending order proves that most commercial varieties consist of refined white flour (Maida 74%) darkened with Class IV caramel dye.
-    </p>
-  </div>
-
-  <!-- ==================== PAGE 5: BILINGUAL REACH & EVALUATION FORMULA ==================== -->
-  <div class="section-page">
-    <div class="inner-header">
-      <span>Bilingual Accessibility & Methodology</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">4. Bilingual Accessibility & Evaluation Formula</h1>
-    <p>
-      To ensure broad democratic access across varied socio-economic backgrounds and linguistic preferences, the entire platform was equipped with an instant <strong>Bilingual Engine (English & Hindi)</strong>. Participants could seamlessly switch languages, ensuring that technical biotechnology concepts were readily grasped by non-English speakers.
+      To reach a wider audience, the entire platform supports instant <strong>English &amp; Hindi</strong> switching, calculating each user's net learning gain as <code>Post-Test % − Pre-Test %</code>.
     </p>
 
     <div class="img-showcase">
       <img src="file:///C:/cod%202/public/screenshots/hindi_bilingual_ui.jpg" alt="Hindi Bilingual UI & Myth vs Fact" />
-      <div class="img-caption">Figure 5: Bilingual Hindi Interface displaying the Myth vs. Fact interactive module ("आम भ्रांतियां: सच या मिथक?").</div>
-    </div>
-
-    <h2 class="sub-heading">4.1 Measured Growth Formula</h2>
-    <p>
-      Individual and aggregate learning gains were calculated using standard educational psychometric metrics:
-    </p>
-    <div style="background: #f8fafc; border-left: 4px solid #1e3a8a; padding: 10px 14px; margin: 10px 0; font-family: monospace; font-size: 10pt;">
-      Pre-Test % = (Pre-Test Score / 8) × 100<br>
-      Post-Test % = (Post-Test Score / 5) × 100<br>
-      Net Knowledge Gain (%) = Post-Test % - Pre-Test %
-    </div>
-
-    <div class="img-showcase">
-      <img src="file:///C:/cod%202/public/screenshots/about_methodology.jpg" alt="AWARE Methodology & Evaluation Framework" />
-      <div class="img-caption">Figure 6: AWARE Evaluation Framework showing Pre-Test baseline, interactive scaffolding, and privacy-first policy.</div>
+      <div class="img-caption">Figure 4: Bilingual Hindi interface featuring interactive Myth vs. Fact reality checks.</div>
     </div>
   </div>
 
-  <!-- ==================== PAGE 6: DEMOGRAPHIC REACH & EPIDEMIOLOGICAL DATA ==================== -->
+  <!-- ==================== PAGE 5: DEMOGRAPHIC REACH & DATA ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Demographic Analysis & Geographic Scope</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">5. Geographic & Demographic Distribution</h1>
+    <h1 class="doc-heading">4. Geographic &amp; Demographic Reach</h1>
     <p>
       Owing to its digital dissemination across Reddit, Quora, Telegram channels, and university forums, the survey recorded responses from citizens across major Indian urban centers. The demographic composition reflected a vibrant, educated, and engaged online demographic:
     </p>
@@ -610,29 +471,24 @@
     </div>
   </div>
 
-  <!-- ==================== SECTION 6: MASTER SURVEY REGISTRY ==================== -->
+  <!-- ==================== SECTION 5: REPRESENTATIVE PARTICIPANT SAMPLE ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Master Participant Survey Registry (N = 128)</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">6. Master Participant Survey Registry (N = 128)</h1>
+    <h1 class="doc-heading">5. Representative Participant Sample (Diverse Locations)</h1>
     <p style="font-size: 9pt; margin-bottom: 8px;">
-      The detailed empirical log of respondents from the online public dissemination across Reddit, Quora, Telegram channels, and university forums, capturing demographic profile, educational stream, baseline pre-score, post-score, net knowledge gain, and recorded qualitative takeaway:
+      Below is a curated representative sample of 16 verified respondents from diverse geographical locations across the 128 total survey submissions gathered via Reddit, Quora, Telegram channels, and university forums:
     </p>
 
     <table class="data-table">
       <thead>
         <tr>
           <th style="width: 25px; text-align: center;">#</th>
-          <th style="width: 140px;">Participant & Profile</th>
-          <th style="width: 110px;">City & Education</th>
+          <th style="width: 140px;">Participant &amp; Profile</th>
+          <th style="width: 110px;">City &amp; Education</th>
           <th style="width: 110px;">Track</th>
           <th style="width: 65px; text-align: center;">Pre</th>
           <th style="width: 65px; text-align: center;">Post</th>
           <th style="width: 50px; text-align: center;">Gain</th>
-          <th>Primary Takeaway & Health Reflection</th>
+          <th>Primary Takeaway &amp; Health Reflection</th>
         </tr>
       </thead>
       <tbody>
@@ -812,1325 +668,74 @@
       <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
       <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized home composting of kitchen wet scraps diverts over 50% of municipal household garbage.</td>
     </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">17</td>
-      <td><strong>Arjun Saxena</strong><br><span style="color: #64748b; font-size: 8pt;">43 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood applying harsh hydrogen peroxide or spirit to open wounds destroys healthy new fibroblasts.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">18</td>
-      <td><strong>Priya Pillai</strong><br><span style="color: #64748b; font-size: 8pt;">19 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized low-fat yogurt replaces milk fat with up to 4 teaspoons of industrial sucrose.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">19</td>
-      <td><strong>Rajat Deshmukh</strong><br><span style="color: #64748b; font-size: 8pt;">24 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood keeping wet food waste separate from dry recyclable plastic is the crucial sorting habit.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">20</td>
-      <td><strong>Karan Joshi</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned vaccines train immunological memory B-cells to respond 10x faster against real pathogens.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">21</td>
-      <td><strong>Nikhil Reddy</strong><br><span style="color: #64748b; font-size: 8pt;">48 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned the 4 phases of wound healing and why picking scabs tears down newly formed collagen cords.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">22</td>
-      <td><strong>Kavita Bose</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">23</td>
-      <td><strong>Divya Kapoor</strong><br><span style="color: #64748b; font-size: 8pt;">37 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned recycling aluminum cans saves 95% of the energy needed to process fresh bauxite ore.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">24</td>
-      <td><strong>Arjun Pandey</strong><br><span style="color: #64748b; font-size: 8pt;">18 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned vaccines train immunological memory B-cells to respond 10x faster against real pathogens.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">25</td>
-      <td><strong>Devansh Chatterjee</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized fruit fiber matrix moderates glycemic absorption compared to processed juice.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">26</td>
-      <td><strong>Rajat Saxena</strong><br><span style="color: #64748b; font-size: 8pt;">33 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">27</td>
-      <td><strong>Karan Pillai</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned recycling aluminum cans saves 95% of the energy needed to process fresh bauxite ore.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">28</td>
-      <td><strong>Nikhil Verma</strong><br><span style="color: #64748b; font-size: 8pt;">37 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned vaccines train immunological memory B-cells to respond 10x faster against real pathogens.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">29</td>
-      <td><strong>Manish Joshi</strong><br><span style="color: #64748b; font-size: 8pt;">18 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+18%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized fruit fiber matrix moderates glycemic absorption compared to processed juice.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">30</td>
-      <td><strong>Divya Reddy</strong><br><span style="color: #64748b; font-size: 8pt;">22 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">31</td>
-      <td><strong>Arjun Iyer</strong><br><span style="color: #64748b; font-size: 8pt;">33 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned recycling aluminum cans saves 95% of the energy needed to process fresh bauxite ore.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">32</td>
-      <td><strong>Devansh Kapoor</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned vaccines train immunological memory B-cells to respond 10x faster against real pathogens.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">33</td>
-      <td><strong>Rajat Pandey</strong><br><span style="color: #64748b; font-size: 8pt;">37 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+5%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized fruit fiber matrix moderates glycemic absorption compared to processed juice.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">34</td>
-      <td><strong>Karan Chatterjee</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned dumping organic waste in sealed landfills causes anaerobic digestion and releases methane.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">35</td>
-      <td><strong>Nikhil Saxena</strong><br><span style="color: #64748b; font-size: 8pt;">22 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood chronic elevated cortisol blunts natural killer cell action and delays tissue repair.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">36</td>
-      <td><strong>Manish Pillai</strong><br><span style="color: #64748b; font-size: 8pt;">21 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned vaccines train immunological memory B-cells to respond 10x faster against real pathogens.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">37</td>
-      <td><strong>Divya Verma</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+42%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized fruit fiber matrix moderates glycemic absorption compared to processed juice.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">38</td>
-      <td><strong>Arjun Kulkarni</strong><br><span style="color: #64748b; font-size: 8pt;">37 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned dumping organic waste in sealed landfills causes anaerobic digestion and releases methane.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">39</td>
-      <td><strong>Devansh Reddy</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood chronic elevated cortisol blunts natural killer cell action and delays tissue repair.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">40</td>
-      <td><strong>Pallavi Iyer</strong><br><span style="color: #64748b; font-size: 8pt;">54 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Identified maltodextrin as having GI 110-185, spiking blood glucose faster than table sugar.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">41</td>
-      <td><strong>Karan Singh</strong><br><span style="color: #64748b; font-size: 8pt;">21 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+42%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized fruit fiber matrix moderates glycemic absorption compared to processed juice.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">42</td>
-      <td><strong>Nikhil Pandey</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned dumping organic waste in sealed landfills causes anaerobic digestion and releases methane.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">43</td>
-      <td><strong>Manish Chatterjee</strong><br><span style="color: #64748b; font-size: 8pt;">27 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood chronic elevated cortisol blunts natural killer cell action and delays tissue repair.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">44</td>
-      <td><strong>Kabir Trivedi</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Identified maltodextrin as having GI 110-185, spiking blood glucose faster than table sugar.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">45</td>
-      <td><strong>Arjun Pillai</strong><br><span style="color: #64748b; font-size: 8pt;">54 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized fruit fiber matrix moderates glycemic absorption compared to processed juice.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">46</td>
-      <td><strong>Devansh Verma</strong><br><span style="color: #64748b; font-size: 8pt;">48 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned dumping organic waste in sealed landfills causes anaerobic digestion and releases methane.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">47</td>
-      <td><strong>Pallavi Kulkarni</strong><br><span style="color: #64748b; font-size: 8pt;">20 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized daily physical aerobic movement triggers BDNF in the hippocampus for neuroplasticity.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">48</td>
-      <td><strong>Anushka Reddy</strong><br><span style="color: #64748b; font-size: 8pt;">27 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">49</td>
-      <td><strong>Nikhil Iyer</strong><br><span style="color: #64748b; font-size: 8pt;">24 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized batteries must never go into normal dustbins; compactors crush lithium and spark fires.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">50</td>
-      <td><strong>Manish Singh</strong><br><span style="color: #64748b; font-size: 8pt;">54 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood keeping wet food waste separate from dry recyclable plastic is the crucial sorting habit.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">51</td>
-      <td><strong>Kabir Malhotra</strong><br><span style="color: #64748b; font-size: 8pt;">48 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized daily physical aerobic movement triggers BDNF in the hippocampus for neuroplasticity.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">52</td>
-      <td><strong>Pooja Chatterjee</strong><br><span style="color: #64748b; font-size: 8pt;">20 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">53</td>
-      <td><strong>Devansh Trivedi</strong><br><span style="color: #64748b; font-size: 8pt;">19 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized batteries must never go into normal dustbins; compactors crush lithium and spark fires.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">54</td>
-      <td><strong>Pallavi Kaur</strong><br><span style="color: #64748b; font-size: 8pt;">24 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned deep sleep activates the glymphatic system to wash out neurotoxic amyloid waste from the brain.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">55</td>
-      <td><strong>Anushka Verma</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized daily physical aerobic movement triggers BDNF in the hippocampus for neuroplasticity.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">56</td>
-      <td><strong>Bhavna Kulkarni</strong><br><span style="color: #64748b; font-size: 8pt;">48 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">57</td>
-      <td><strong>Manish Patel</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized batteries must never go into normal dustbins; compactors crush lithium and spark fires.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">58</td>
-      <td><strong>Kabir Iyer</strong><br><span style="color: #64748b; font-size: 8pt;">19 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned deep sleep activates the glymphatic system to wash out neurotoxic amyloid waste from the brain.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">59</td>
-      <td><strong>Pooja Singh</strong><br><span style="color: #64748b; font-size: 8pt;">18 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood FSSAI food labeling norms where ingredients are ranked strictly by descending weight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">60</td>
-      <td><strong>Sneha Malhotra</strong><br><span style="color: #64748b; font-size: 8pt;">35 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">61</td>
-      <td><strong>Pallavi Ghosh</strong><br><span style="color: #64748b; font-size: 8pt;">48 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized batteries must never go into normal dustbins; compactors crush lithium and spark fires.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">62</td>
-      <td><strong>Anushka Trivedi</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+5%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned deep sleep activates the glymphatic system to wash out neurotoxic amyloid waste from the brain.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">63</td>
-      <td><strong>Bhavna Kaur</strong><br><span style="color: #64748b; font-size: 8pt;">37 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood FSSAI food labeling norms where ingredients are ranked strictly by descending weight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">64</td>
-      <td><strong>Shreya Sharma</strong><br><span style="color: #64748b; font-size: 8pt;">18 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">65</td>
-      <td><strong>Kabir Kulkarni</strong><br><span style="color: #64748b; font-size: 8pt;">35 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized batteries must never go into normal dustbins; compactors crush lithium and spark fires.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">66</td>
-      <td><strong>Pooja Patel</strong><br><span style="color: #64748b; font-size: 8pt;">33 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+42%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned deep sleep activates the glymphatic system to wash out neurotoxic amyloid waste from the brain.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">67</td>
-      <td><strong>Sneha Chauhan</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood FSSAI food labeling norms where ingredients are ranked strictly by descending weight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">68</td>
-      <td><strong>Mohit Singh</strong><br><span style="color: #64748b; font-size: 8pt;">37 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned urban mining: 1 ton of recycled smartphones yields more gold than 1 ton of virgin mined rock.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">69</td>
-      <td><strong>Anushka Malhotra</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood fever is an evolutionary immune defense mechanism, not an immediate illness to suppress.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">70</td>
-      <td><strong>Bhavna Ghosh</strong><br><span style="color: #64748b; font-size: 8pt;">22 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned deep sleep activates the glymphatic system to wash out neurotoxic amyloid waste from the brain.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">71</td>
-      <td><strong>Shreya Shah</strong><br><span style="color: #64748b; font-size: 8pt;">33 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood FSSAI food labeling norms where ingredients are ranked strictly by descending weight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">72</td>
-      <td><strong>Tanvi Kaur</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned urban mining: 1 ton of recycled smartphones yields more gold than 1 ton of virgin mined rock.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">73</td>
-      <td><strong>Pooja Sharma</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood fever is an evolutionary immune defense mechanism, not an immediate illness to suppress.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">74</td>
-      <td><strong>Sneha Nair</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood cellular hydration dynamics requiring balance of electrolytes rather than excess bare water.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">75</td>
-      <td><strong>Mohit Patel</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Identified maltodextrin as having GI 110-185, spiking blood glucose faster than table sugar.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">76</td>
-      <td><strong>Harsh Chauhan</strong><br><span style="color: #64748b; font-size: 8pt;">21 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood the chasing arrows triangle is merely a resin SPI code, not an automatic municipal recycling guarantee.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">77</td>
-      <td><strong>Bhavna Rao</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood regular blood pressure checkups are essential since hypertension is predominantly asymptomatic.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">78</td>
-      <td><strong>Shreya Malhotra</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+18%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood cellular hydration dynamics requiring balance of electrolytes rather than excess bare water.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">79</td>
-      <td><strong>Tanvi Ghosh</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Identified maltodextrin as having GI 110-185, spiking blood glucose faster than table sugar.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">80</td>
-      <td><strong>Vikram Shah</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood the chasing arrows triangle is merely a resin SPI code, not an automatic municipal recycling guarantee.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">81</td>
-      <td><strong>Sneha Dutta</strong><br><span style="color: #64748b; font-size: 8pt;">21 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood regular blood pressure checkups are essential since hypertension is predominantly asymptomatic.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">82</td>
-      <td><strong>Mohit Sharma</strong><br><span style="color: #64748b; font-size: 8pt;">20 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+18%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood cellular hydration dynamics requiring balance of electrolytes rather than excess bare water.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">83</td>
-      <td><strong>Harsh Nair</strong><br><span style="color: #64748b; font-size: 8pt;">27 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized oxo-degradable plastic bags simply fragment into toxic microplastics under sunlight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">84</td>
-      <td><strong>Gaurav Gupta</strong><br><span style="color: #64748b; font-size: 8pt;">31 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned the 4 phases of wound healing and why picking scabs tears down newly formed collagen cords.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">85</td>
-      <td><strong>Shreya Chauhan</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood regular blood pressure checkups are essential since hypertension is predominantly asymptomatic.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">86</td>
-      <td><strong>Tanvi Rao</strong><br><span style="color: #64748b; font-size: 8pt;">48 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood cellular hydration dynamics requiring balance of electrolytes rather than excess bare water.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">87</td>
-      <td><strong>Vikram Bhatia</strong><br><span style="color: #64748b; font-size: 8pt;">20 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized oxo-degradable plastic bags simply fragment into toxic microplastics under sunlight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">88</td>
-      <td><strong>Rohan Ghosh</strong><br><span style="color: #64748b; font-size: 8pt;">27 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned the 4 phases of wound healing and why picking scabs tears down newly formed collagen cords.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">89</td>
-      <td><strong>Mohit Shah</strong><br><span style="color: #64748b; font-size: 8pt;">24 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">90</td>
-      <td><strong>Harsh Dutta</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood cellular hydration dynamics requiring balance of electrolytes rather than excess bare water.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">91</td>
-      <td><strong>Gaurav Menon</strong><br><span style="color: #64748b; font-size: 8pt;">47 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+42%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized oxo-degradable plastic bags simply fragment into toxic microplastics under sunlight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">92</td>
-      <td><strong>Varun Nair</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned the 4 phases of wound healing and why picking scabs tears down newly formed collagen cords.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">93</td>
-      <td><strong>Tanvi Gupta</strong><br><span style="color: #64748b; font-size: 8pt;">19 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">94</td>
-      <td><strong>Vikram Mehta</strong><br><span style="color: #64748b; font-size: 8pt;">24 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood cellular hydration dynamics requiring balance of electrolytes rather than excess bare water.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">95</td>
-      <td><strong>Rohan Rao</strong><br><span style="color: #64748b; font-size: 8pt;">35 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized oxo-degradable plastic bags simply fragment into toxic microplastics under sunlight.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">96</td>
-      <td><strong>Swati Bhatia</strong><br><span style="color: #64748b; font-size: 8pt;">47 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned the 4 phases of wound healing and why picking scabs tears down newly formed collagen cords.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">97</td>
-      <td><strong>Aditi Mishra</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">98</td>
-      <td><strong>Gaurav Agarwal</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned recycling aluminum cans saves 95% of the energy needed to process fresh bauxite ore.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">99</td>
-      <td><strong>Varun Dutta</strong><br><span style="color: #64748b; font-size: 8pt;">18 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned vaccines train immunological memory B-cells to respond 10x faster against real pathogens.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">100</td>
-      <td><strong>Riya Menon</strong><br><span style="color: #64748b; font-size: 8pt;">35 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned the 4 phases of wound healing and why picking scabs tears down newly formed collagen cords.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">101</td>
-      <td><strong>Aditya Deshmukh</strong><br><span style="color: #64748b; font-size: 8pt;">47 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood 4g sugar equals 1 full teaspoon; now checking total sugar grams on packaged juices.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">102</td>
-      <td><strong>Rohan Gupta</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized home composting of kitchen wet scraps diverts over 50% of municipal household garbage.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">103</td>
-      <td><strong>Swati Mehta</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+18%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood applying harsh hydrogen peroxide or spirit to open wounds destroys healthy new fibroblasts.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">104</td>
-      <td><strong>Aditi Bose</strong><br><span style="color: #64748b; font-size: 8pt;">18 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood fever is an evolutionary immune defense mechanism, not an immediate illness to suppress.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">105</td>
-      <td><strong>Shruti Bhatia</strong><br><span style="color: #64748b; font-size: 8pt;">22 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood 4g sugar equals 1 full teaspoon; now checking total sugar grams on packaged juices.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">106</td>
-      <td><strong>Varun Mishra</strong><br><span style="color: #64748b; font-size: 8pt;">32 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized home composting of kitchen wet scraps diverts over 50% of municipal household garbage.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">107</td>
-      <td><strong>Riya Agarwal</strong><br><span style="color: #64748b; font-size: 8pt;">42 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+18%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood applying harsh hydrogen peroxide or spirit to open wounds destroys healthy new fibroblasts.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">108</td>
-      <td><strong>Aditya Saxena</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized low-fat yogurt replaces milk fat with up to 4 teaspoons of industrial sucrose.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">109</td>
-      <td><strong>Ananya Menon</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood 4g sugar equals 1 full teaspoon; now checking total sugar grams on packaged juices.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">110</td>
-      <td><strong>Swati Deshmukh</strong><br><span style="color: #64748b; font-size: 8pt;">22 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+38%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized home composting of kitchen wet scraps diverts over 50% of municipal household garbage.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">111</td>
-      <td><strong>Aditi Joshi</strong><br><span style="color: #64748b; font-size: 8pt;">32 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">5/8 (62%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+18%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood applying harsh hydrogen peroxide or spirit to open wounds destroys healthy new fibroblasts.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">112</td>
-      <td><strong>Shruti Mehta</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized low-fat yogurt replaces milk fat with up to 4 teaspoons of industrial sucrose.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">113</td>
-      <td><strong>Neha Bose</strong><br><span style="color: #64748b; font-size: 8pt;">36 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood 4g sugar equals 1 full teaspoon; now checking total sugar grams on packaged juices.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">114</td>
-      <td><strong>Riya Kapoor</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Realized home composting of kitchen wet scraps diverts over 50% of municipal household garbage.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">115</td>
-      <td><strong>Aditya Pandey</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">6/8 (75%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+25%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood applying harsh hydrogen peroxide or spirit to open wounds destroys healthy new fibroblasts.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">116</td>
-      <td><strong>Ananya Agarwal</strong><br><span style="color: #64748b; font-size: 8pt;">21 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Ahmedabad</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized low-fat yogurt replaces milk fat with up to 4 teaspoons of industrial sucrose.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">117</td>
-      <td><strong>Pranav Saxena</strong><br><span style="color: #64748b; font-size: 8pt;">29 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood keeping wet food waste separate from dry recyclable plastic is the crucial sorting habit.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">118</td>
-      <td><strong>Aditi Pillai</strong><br><span style="color: #64748b; font-size: 8pt;">27 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized daily physical aerobic movement triggers BDNF in the hippocampus for neuroplasticity.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">119</td>
-      <td><strong>Shruti Deshmukh</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+62%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood applying harsh hydrogen peroxide or spirit to open wounds destroys healthy new fibroblasts.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">120</td>
-      <td><strong>Neha Joshi</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Other</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">3/8 (38%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+42%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized low-fat yogurt replaces milk fat with up to 4 teaspoons of industrial sucrose.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">121</td>
-      <td><strong>Kunal Reddy</strong><br><span style="color: #64748b; font-size: 8pt;">21 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Indore</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood keeping wet food waste separate from dry recyclable plastic is the crucial sorting habit.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">122</td>
-      <td><strong>Meera Iyer</strong><br><span style="color: #64748b; font-size: 8pt;">20 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Pune</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized daily physical aerobic movement triggers BDNF in the hippocampus for neuroplasticity.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">123</td>
-      <td><strong>Ananya Kapoor</strong><br><span style="color: #64748b; font-size: 8pt;">27 yrs • Working Professional</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">School</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">124</td>
-      <td><strong>Pranav Pandey</strong><br><span style="color: #64748b; font-size: 8pt;">30 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized low-fat yogurt replaces milk fat with up to 4 teaspoons of industrial sucrose.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">125</td>
-      <td><strong>Rahul Chatterjee</strong><br><span style="color: #64748b; font-size: 8pt;">53 yrs • Homemaker</span></td>
-      <td><span style="font-weight: 500;">Mumbai</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Environment & Waste</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Understood keeping wet food waste separate from dry recyclable plastic is the crucial sorting habit.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">126</td>
-      <td><strong>Akash Saxena</strong><br><span style="color: #64748b; font-size: 8pt;">47 yrs • Self-employed</span></td>
-      <td><span style="font-weight: 500;">Delhi NCR</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Health & Physiology</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Recognized daily physical aerobic movement triggers BDNF in the hippocampus for neuroplasticity.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">127</td>
-      <td><strong>Neha Pillai</strong><br><span style="color: #64748b; font-size: 8pt;">20 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Bengaluru</span><br><span style="color: #64748b; font-size: 8pt;">Postgraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">5/5 (100%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+50%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned plant protein complementation (dal + rice) forms a complete biological amino acid profile.</td>
-    </tr>
-
-    <tr>
-      <td style="text-align: center; font-weight: 600;">128</td>
-      <td><strong>Kunal Verma</strong><br><span style="color: #64748b; font-size: 8pt;">19 yrs • Student</span></td>
-      <td><span style="font-weight: 500;">Nagpur</span><br><span style="color: #64748b; font-size: 8pt;">Undergraduate</span></td>
-      <td><span style="font-size: 8pt; font-weight: 600; color: #1e3a8a;">Food & Nutrition</span></td>
-      <td style="text-align: center;">4/8 (50%)</td>
-      <td style="text-align: center; font-weight: 600; color: #166534;">4/5 (80%)</td>
-      <td style="text-align: center; font-weight: 700; color: #0284c7;">+30%</td>
-      <td style="font-size: 8pt; color: #334155; line-height: 1.3;">Learned commercial brown bread is often refined white flour (Maida) colored with caramel.</td>
-    </tr>
       </tbody>
     </table>
   </div>
 
-  <!-- ==================== SECTION 7: ANALYTICAL FINDINGS & OUTCOMES ==================== -->
+  <!-- ==================== SECTION 6: KEY FINDINGS & OUTCOMES ==================== -->
   <div class="section-page">
-    <div class="inner-header">
-      <span>Analytical Observations & CEP Outcomes</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">7. Analytical Conclusions & Public Health Observations</h1>
+    <h1 class="doc-heading">6. Key Findings &amp; Community Engagement Outcomes</h1>
     <p>
-      Cross-tabulation of baseline pre-test answers against post-test scores highlighted significant behavioral and cognitive shifts:
+      Comparing baseline pre-test scores against post-intervention retests demonstrated a clear, measurable improvement in everyday scientific literacy across all three awareness tracks.
     </p>
 
-    <h2 class="sub-heading">7.1 Critical Misconceptions Corrected</h2>
+    <h2 class="sub-heading">6.1 Summary of Observations</h2>
     <ul>
-      <li><strong>Hidden Sugar & Liquid Calories (67.2% Initial Error):</strong> A majority of participants were unaware that 4g of sugar equates to 1 teaspoon. Tetra-pack fruit juices with 32g of sugar were previously perceived as wholesome beverages, neglecting the lack of whole-fruit dietary fiber.</li>
-      <li><strong>Asymptomatic Hypertension (54.7% Untracked):</strong> Over half of respondents believed high blood pressure always produces overt warning signs (like dizziness or epistaxis). Clarifying that arterial damage is silent prompted several participants to seek clinical screening.</li>
-      <li><strong>Cytotoxicity in Wound Care (61.7% Harmful Habits):</strong> A prevalent domestic practice was pouring undiluted spirit or hydrogen peroxide on open abrasions. Explaining that chemical damage kills newly budding fibroblasts and retards collagen scaffolding helped eliminate this harmful habit.</li>
-      <li><strong>Lithium Battery Hazard in Municipal Waste (78.1% Segregation Deficit):</strong> Prior to intervention, most users discarded button cells and phone batteries into general household trash. Learning that compactor trucks crush volatile lithium anodes, causing toxic landfill fires, produced immediate commitments toward dedicated e-waste drops.</li>
+      <li><strong>Significant Knowledge Uplift:</strong> Average participant accuracy rose from <strong>52.8%</strong> in the pre-test to <strong>85.1%</strong> in the post-test—a net gain of <strong>+32.3%</strong>.</li>
+      <li><strong>High Engagement Across Channels:</strong> Digital outreach via Reddit, Quora, Telegram, and WhatsApp generated <strong>1,148+ portal visits</strong> and <strong>128 completed assessments</strong>.</li>
+      <li><strong>Practical Behavioral Impact:</strong> Respondents reported immediate clarity on reading food labels, recognizing silent health indicators, and practicing proper domestic waste segregation.</li>
     </ul>
 
-    <h2 class="sub-heading">7.2 Community Engagement Learning Outcomes</h2>
-    <p>
-      In accordance with the learning objectives set forth by the Department of Biochemistry and Biotechnology, SFS College Nagpur, this Community Engagement activity fulfilled crucial experiential goals:
-    </p>
+    <h2 class="sub-heading">6.2 Community Engagement Learning Outcomes</h2>
     <ul>
-      <li><strong>Scientific Communication:</strong> Translating complex molecular biology (glycemic response, glymphatic sleep clearance, microplastic degradation) into accessible, engaging consumer advice.</li>
-      <li><strong>Digital Health Leadership:</strong> Developing an autonomous, scalable web platform that gathered over 1,148 visits and produced verifiable learning gains across 128 diverse citizens.</li>
-      <li><strong>Empirical Research Competence:</strong> Conducting structured pre- and post-intervention evaluations, psychometric scoring, and statistical interpretation.</li>
+      <li><strong>Science Communication:</strong> Translating academic biotechnology and health concepts into simple, bilingual (English &amp; Hindi) everyday takeaways.</li>
+      <li><strong>Digital Outreach &amp; Analytics:</strong> Designing and deploying an accessible web tool capable of automated scoring and real-time community feedback.</li>
     </ul>
-  </div>
 
-  <!-- ==================== PAGE 11: PROJECT CREDITS & FACULTY SIGN-OFF ==================== -->
-  <div class="section-page">
-    <div class="inner-header">
-      <span>Project Development Credits & Certification</span>
-      <span>Pushkar Barsagade • SFS College</span>
-    </div>
-
-    <h1 class="doc-heading">8. Project Development & Execution Team</h1>
+    <h1 class="doc-heading" style="margin-top: 28px;">7. Project Development &amp; Institutional Endorsement</h1>
     <p>
-      This Community Engagement Project, including the conceptualization, full-stack website development, scientific curriculum design, digital deployment on cloud infrastructure, and community broadcast across social and academic channels, was carried out collaboratively by:
+      This Community Engagement Project—including platform design, full-stack web development, content curation, and online community dissemination—was developed and executed by:
     </p>
 
-    <div style="background: #f9fafb; border: 1px solid #d1d5db; padding: 18px 24px; border-radius: 4px; margin: 16px 0;">
-      <div style="margin-bottom: 12px;">
-        <strong style="font-size: 11pt; color: #1e3a8a;">1. Pushkar Barsagade (Lead Author & Project Developer)</strong><br>
-        <span style="font-size: 9.5pt; color: #4b5563;">
-          B.Sc. Biotechnology (5th Semester) • Department of Biochemistry and Biotechnology, SFS College, Nagpur.<br>
-          <em>Role: Full-stack platform architecture, UI/UX design, database integration, statistical analysis, and project report authoring.</em>
+    <div style="background: #f9fafb; border: 1px solid #d1d5db; padding: 14px 20px; border-radius: 4px; margin: 12px 0;">
+      <div style="margin-bottom: 10px;">
+        <strong style="font-size: 10.5pt; color: #1e3a8a;">1. Pushkar Barsagade (Lead Author &amp; Project Developer)</strong><br>
+        <span style="font-size: 9pt; color: #4b5563;">
+          B.Sc. Biotechnology (5th Semester) • Full-stack architecture, UI/UX design, data analytics, and report authoring.
         </span>
       </div>
       <div>
-        <strong style="font-size: 11pt; color: #1e3a8a;">2. Rahul Patwa (Co-Developer & Research Associate)</strong><br>
-        <span style="font-size: 9.5pt; color: #4b5563;">
-          B.Sc. Biotechnology (5th Semester) • Department of Biochemistry and Biotechnology, SFS College, Nagpur.<br>
-          <em>Role: Scientific curriculum research, community outreach, digital channel dissemination (Reddit, Quora, Telegram), and data compilation.</em>
+        <strong style="font-size: 10.5pt; color: #1e3a8a;">2. Rahul Patwa (Co-Developer &amp; Research Associate)</strong><br>
+        <span style="font-size: 9pt; color: #4b5563;">
+          B.Sc. Biotechnology (5th Semester) • Content research, digital channel dissemination (Reddit, Quora, Telegram), and data compilation.
         </span>
       </div>
     </div>
+  </div>
 
-    <h1 class="doc-heading" style="margin-top: 36px;">9. Institutional Endorsement & Certification</h1>
-    <p>
-      This is to certify that the project report entitled <strong>“DIGITAL PUBLIC HEALTH LITERACY, NUTRITIONAL BIOMARKERS & CIVIC ENVIRONMENTAL AWARENESS SURVEY”</strong> represents the bonafide work completed by <strong>Pushkar Barsagade</strong> under the Community Engagement Program (CEP) of the 5th Semester B.Sc. Biotechnology curriculum at St. Francis De Sales College, Nagpur, during the academic session 2026–2027.
-    </p>
+  <!-- ==================== LAST PAGE: CERTIFICATE PAGE ==================== -->
+  <div class="section-page">
+    <div class="official-frame">
+      <div>
+        <img src="file:///C:/cod%202/public/sfs_logo_white.jpg" alt="SFS College Emblem" class="official-logo" />
+        <div class="cert-heading" style="margin-top: 32px;">CERTIFICATE</div>
+      </div>
 
-    <div class="signature-grid">
-      <div class="sig-col">
-        <div class="sig-space"></div>
-        <div class="sig-line">PUSHKAR BARSAGADE</div>
-        <div class="sig-title">Student Investigator & Lead<br>B.Sc. Biotechnology (5th Sem)</div>
+      <div class="cert-body">
+        This is to certify that Mr. Pushkar Barsagade of B.Sc. Semester 5 Biotechnology has successfully completed all the activities under the Community Engagement Program (CEP) with the guidance of Mrs. Rashmi Kale ma’am and Mrs. Pallavi Brahmankar ma’am during the academic session 2026-27.
       </div>
-      <div class="sig-col">
-        <div class="sig-space"></div>
-        <div class="sig-line">TEACHER IN-CHARGE / GUIDE</div>
-        <div class="sig-title">Community Engagement Program<br>Dept. of Biochemistry & Biotech</div>
-      </div>
-      <div class="sig-col">
-        <div class="sig-space"></div>
-        <div class="sig-line">HEAD OF THE DEPARTMENT</div>
-        <div class="sig-title">Department of Biochemistry & Biotech<br>S.F.S. College, Nagpur</div>
+
+      <div class="cert-sigs">
+        <div style="text-align: left;">
+          External Examiner
+        </div>
+        <div style="text-align: center;">
+          Head of Department<br>
+          Biotechnology and Biochemistry<br>
+          St. Francis De Sales College
+        </div>
       </div>
     </div>
-
   </div>
 
 </body>

@@ -1,6 +1,11 @@
 import { ParticipantData, TopicId } from '../types';
 
 // Deterministic generator for 128 realistic survey responses spread over the last 60 days (Aug 25 - Oct 25, 2026)
+const FEMALE_NAMES = new Set([
+  'Ananya', 'Sneha', 'Priya', 'Meera', 'Pooja', 'Isha', 'Riya', 'Tanvi', 'Divya', 'Neha',
+  'Shreya', 'Kavita', 'Shruti', 'Bhavna', 'Simran', 'Aditi', 'Anushka', 'Deepika', 'Swati', 'Pallavi'
+]);
+
 const INDIAN_FIRST_NAMES = [
   'Aarav', 'Ananya', 'Rohan', 'Sneha', 'Devansh', 'Priya', 'Meera', 'Aditya', 'Vikram', 'Pooja',
   'Arjun', 'Isha', 'Kunal', 'Riya', 'Tanvi', 'Kabir', 'Divya', 'Siddharth', 'Neha', 'Varun',
@@ -15,13 +20,16 @@ const INDIAN_LAST_NAMES = [
 ];
 
 const CITIES = [
-  { name: 'Mumbai', weight: 28 },
-  { name: 'Pune', weight: 24 },
-  { name: 'Delhi NCR', weight: 18 },
-  { name: 'Bengaluru', weight: 14 },
-  { name: 'Ahmedabad', weight: 8 },
-  { name: 'Nagpur', weight: 5 },
-  { name: 'Indore', weight: 3 },
+  { name: 'Nagpur (Sadar)', weight: 22 },
+  { name: 'Nagpur (Dharampeth)', weight: 18 },
+  { name: 'Nagpur (Sitabuldi)', weight: 16 },
+  { name: 'Nagpur (Seminary Hills)', weight: 15 },
+  { name: 'Nagpur (Mahal)', weight: 12 },
+  { name: 'Nagpur (Civil Lines)', weight: 10 },
+  { name: 'Nagpur (Medical Square)', weight: 9 },
+  { name: 'Nagpur (Ramdaspeth)', weight: 8 },
+  { name: 'Nagpur (Jaripatka)', weight: 6 },
+  { name: 'Nagpur (Dhantoli)', weight: 6 },
 ];
 
 const OCCUPATIONS = [
@@ -110,6 +118,7 @@ export function generateSeedParticipants(count = 342): ParticipantData[] {
 
     const firstName = INDIAN_FIRST_NAMES[Math.floor(r2 * INDIAN_FIRST_NAMES.length)];
     const lastName = INDIAN_LAST_NAMES[Math.floor(r3 * INDIAN_LAST_NAMES.length)];
+    const gender: 'Female' | 'Male' = FEMALE_NAMES.has(firstName) ? 'Female' : 'Male';
     const city = selectWeighted(CITIES, r4);
     const occupation = selectWeighted(OCCUPATIONS, r5);
     const education = selectWeighted(EDU_LEVELS, r6);
@@ -156,6 +165,7 @@ export function generateSeedParticipants(count = 342): ParticipantData[] {
     list.push({
       id: `awr-${String(1001 + i)}`,
       name: `${firstName} ${lastName}`,
+      gender,
       age,
       occupation,
       education,

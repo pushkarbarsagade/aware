@@ -92,6 +92,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Action Buttons */}
           <div className="hidden sm:flex items-center gap-3">
+            {/* Official SFS College CEP Report Button */}
+            <a
+              href="/cep_survey_report.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Open Official SFS College Community Engagement Program Report"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition-all hover:scale-105 shadow-xs"
+            >
+              <span>📄 CEP Report</span>
+            </a>
+
             {/* Live Survey Report Button */}
             <button
               onClick={onOpenAdmin}
@@ -99,7 +110,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition-all hover:scale-105 shadow-xs"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{language === 'hi' ? '120+ सर्वे पूर्ण' : '120+ Surveyed'}</span>
+              <span>{language === 'hi' ? '128+ सर्वे पूर्ण' : '128+ Surveyed'}</span>
             </button>
 
             {/* Language Switcher */}
@@ -215,6 +226,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
+            <a
+              href="/cep_survey_report.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-50 text-blue-900 border border-blue-200 font-bold text-xs"
+            >
+              <span>📄 {language === 'hi' ? 'ऑफिशियल CEP रिपोर्ट (PDF)' : 'Official SFS College CEP Report'}</span>
+            </a>
+
             <button
               onClick={() => {
                 setMobileMenuOpen(false);
@@ -223,7 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs"
             >
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>{language === 'hi' ? 'सर्वे रिपोर्ट व आंकड़े (128)' : 'View Survey Report (128)'}</span>
+              <span>{language === 'hi' ? 'सर्वे आंकड़े व डैशबोर्ड (128)' : 'View Survey Dashboard (128)'}</span>
             </button>
 
             <button

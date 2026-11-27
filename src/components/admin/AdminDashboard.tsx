@@ -119,6 +119,18 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
               <span className="hidden md:inline">+ Simulate Live Response</span>
             </button>
 
+            {/* Official SFS College CEP Report */}
+            <a
+              href="/cep_survey_report.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-xs transition-colors"
+              title="Open Official Community Engagement Program (CEP) Survey Report for SFS College Nagpur"
+            >
+              <FileText className="w-4 h-4" />
+              <span>📄 SFS College CEP Report</span>
+            </a>
+
             {/* Print Faculty Report */}
             <button
               onClick={handlePrint}
@@ -553,23 +565,47 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
           {/* TAB 3: FORMAL FACULTY & EVALUATION REPORT (PRINTABLE) */}
           {activeTab === 'report' && (
             <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-md space-y-8 animate-fadeIn print:shadow-none print:border-none print:p-0">
-              {/* Report Header */}
-              <div className="border-b-2 border-slate-900 pb-6 flex items-start justify-between">
-                <div>
-                  <span className="text-[11px] font-bold tracking-widest uppercase text-emerald-700 block mb-1">
-                    Formal Academic Awareness Project Evaluation Report
-                  </span>
-                  <h1 className="text-3xl font-black text-slate-900">
-                    AWARE — Public Scientific Awareness & Knowledge Intervention Study
-                  </h1>
-                  <p className="text-sm text-slate-600 mt-1">
-                    An Empirical Evaluation of Inquiry-Driven Scaffolding across Nutrition, Human Physiology, and Environmental Waste
-                  </p>
+              {/* College & Department Letterhead */}
+              <div className="border-b-2 border-slate-900 pb-6 flex flex-col md:flex-row items-center gap-6">
+                <img
+                  src="/sfs_logo.jpg"
+                  alt="St. Francis De Sales College Logo"
+                  className="w-24 h-24 object-contain shrink-0"
+                />
+                <div className="flex-1 text-center md:text-left">
+                  <div className="text-xl sm:text-2xl font-black text-blue-900 tracking-wide font-serif">
+                    ST. FRANCIS DE SALES COLLEGE, NAGPUR
+                  </div>
+                  <div className="text-xs font-bold text-amber-700 tracking-widest uppercase">
+                    “TRUTH AND LOVE” • AFFILIATED TO RTMNU
+                  </div>
+                  <div className="text-xs text-slate-500 mt-1">
+                    Department of Biochemistry and Biotechnology | Re-accredited with 'A+' Grade by NAAC
+                  </div>
+                  <div className="text-sm font-extrabold text-slate-900 mt-2">
+                    Community Engagement Program (CEP) — 5th Semester B.Sc. Biotechnology
+                  </div>
+                  <div className="text-xs font-semibold text-emerald-700 mt-0.5">
+                    Lead Investigator: <strong>Pushkar Barsagade</strong> (5th Sem, B.Sc. Biotechnology) • Academic Year: 2026 – 2027
+                  </div>
                 </div>
-                <div className="text-right text-xs text-slate-500 font-mono shrink-0">
-                  <p><strong>Report Ref:</strong> AWARE-EVAL-2026</p>
-                  <p><strong>Date Generated:</strong> {new Date().toLocaleDateString('en-IN')}</p>
-                  <p><strong>Cohort Size:</strong> N = {stats.total}</p>
+                <div className="flex flex-col gap-2 shrink-0 text-center md:text-right print:hidden">
+                  <a
+                    href="/cep_survey_report.html"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-md transition-all hover:scale-105"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Open Full 128-User Report</span>
+                  </a>
+                  <button
+                    onClick={handlePrint}
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition-colors"
+                  >
+                    <Printer className="w-4 h-4 text-slate-700" />
+                    <span>Print This Page</span>
+                  </button>
                 </div>
               </div>
 

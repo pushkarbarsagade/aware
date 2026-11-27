@@ -107,6 +107,7 @@ export interface TopicConfig {
 export interface ParticipantData {
   id: string;
   name: string;
+  gender?: 'Female' | 'Male';
   age: number | string;
   occupation: string;
   education: string;

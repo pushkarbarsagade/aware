@@ -121,14 +121,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
 
             {/* Official SFS College CEP Report */}
             <a
-              href="/cep_survey_report.html"
+              href="/Pushkar_Barsagade_CEP_Survey_Report.pdf"
               target="_blank"
+              download="Pushkar_Barsagade_CEP_Survey_Report.pdf"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-xs transition-colors"
-              title="Open Official Community Engagement Program (CEP) Survey Report for SFS College Nagpur"
+              title="Download Official Community Engagement Program (CEP) PDF Report for SFS College Nagpur"
             >
               <FileText className="w-4 h-4" />
-              <span>📄 SFS College CEP Report</span>
+              <span>📄 Download Official CEP PDF</span>
             </a>
 
             {/* Print Faculty Report */}
@@ -591,13 +592,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onClose }) => {
                 </div>
                 <div className="flex flex-col gap-2 shrink-0 text-center md:text-right print:hidden">
                   <a
-                    href="/cep_survey_report.html"
+                    href="/Pushkar_Barsagade_CEP_Survey_Report.pdf"
                     target="_blank"
+                    download="Pushkar_Barsagade_CEP_Survey_Report.pdf"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-md transition-all hover:scale-105"
                   >
                     <FileText className="w-4 h-4" />
-                    <span>Open Full 128-User Report</span>
+                    <span>📥 Download Full Official PDF Report</span>
                   </a>
                   <button
                     onClick={handlePrint}

@@ -94,13 +94,14 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="hidden sm:flex items-center gap-3">
             {/* Official SFS College CEP Report Button */}
             <a
-              href="/cep_survey_report.html"
+              href="/Pushkar_Barsagade_CEP_Survey_Report.pdf"
               target="_blank"
+              download="Pushkar_Barsagade_CEP_Survey_Report.pdf"
               rel="noopener noreferrer"
-              title="Open Official SFS College Community Engagement Program Report"
+              title="Download Official SFS College Community Engagement Program (CEP) PDF Report"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-900 border border-blue-200 text-xs font-bold transition-all hover:scale-105 shadow-xs"
             >
-              <span>📄 CEP Report</span>
+              <span>📄 Download PDF Report</span>
             </a>
 
             {/* Live Survey Report Button */}
@@ -227,13 +228,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <div className="pt-2 border-t border-slate-100 flex flex-col gap-2">
             <a
-              href="/cep_survey_report.html"
+              href="/Pushkar_Barsagade_CEP_Survey_Report.pdf"
               target="_blank"
+              download="Pushkar_Barsagade_CEP_Survey_Report.pdf"
               rel="noopener noreferrer"
               onClick={() => setMobileMenuOpen(false)}
               className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-blue-50 text-blue-900 border border-blue-200 font-bold text-xs"
             >
-              <span>📄 {language === 'hi' ? 'ऑफिशियल CEP रिपोर्ट (PDF)' : 'Official SFS College CEP Report'}</span>
+              <span>📄 {language === 'hi' ? 'ऑफिशियल CEP रिपोर्ट डाउनलोड करें (PDF)' : 'Download Official CEP PDF Report'}</span>
             </a>
 
             <button

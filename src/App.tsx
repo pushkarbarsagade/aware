@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { TOPICS, getLocalizedTopic } from './data/topics';
-import { JourneyStep, TopicId, ParticipantData } from './types';
+import { JourneyStep, TopicId, ParticipantData, TopicConfig } from './types';
 import { storageService } from './services/storage';
 import { visitorTracker } from './services/visitorTracker';
+import { generateTailoredTrack } from './services/aiGenerator';
 import { useLanguage } from './context/LanguageContext';
 
 // Common Components
@@ -68,7 +69,13 @@ export function App() {
   >({});
 
   const { language } = useLanguage();
-  const activeTopic = getLocalizedTopic(activeTopicId, language);
+  const [tailoredTopic, setTailoredTopic] = useState<TopicConfig | null>(null);
+  const [aiProfileTag, setAiProfileTag] = useState<string>('');
+  const [aiSource, setAiSource] = useState<'gemini' | 'smart-engine'>('smart-engine');
+  const [isGeneratingAi, setIsGeneratingAi] = useState<boolean>(false);
+
+  const baseTopic = getLocalizedTopic(activeTopicId, language);
+  const activeTopic = tailoredTopic || baseTopic;
 
   // Scroll to top on step change
   useEffect(() => {
@@ -102,14 +109,26 @@ export function App() {
 
   const handleSelectTopic = (topicId: TopicId) => {
     setActiveTopicId(topicId);
+    setTailoredTopic(null);
     setUserPreAnswers({});
     setUserPostAnswers({});
     setCurrentStep('profile');
   };
 
-  const handleProfileSubmit = (details: Partial<ParticipantData>) => {
-    setParticipant((prev) => ({ ...prev, ...details }));
-    setCurrentStep('pretest');
+  const handleProfileSubmit = async (details: Partial<ParticipantData>) => {
+    const updatedParticipant = { ...participant, ...details };
+    setParticipant(updatedParticipant);
+    setIsGeneratingAi(true);
+    try {
+      const currentBase = getLocalizedTopic(activeTopicId, language);
+      const res = await generateTailoredTrack(currentBase, updatedParticipant, language);
+      setTailoredTopic(res.topic);
+      setAiProfileTag(res.profileTag);
+      setAiSource(res.source);
+    } finally {
+      setIsGeneratingAi(false);
+      setCurrentStep('pretest');
+    }
   };
 
   const handlePreTestComplete = (answers: Record<number, string>) => {
@@ -204,6 +223,7 @@ export function App() {
   const handleExploreAnother = (nextTopicId?: TopicId) => {
     const target = nextTopicId || 'health';
     setActiveTopicId(target);
+    setTailoredTopic(null);
     setUserPreAnswers({});
     setUserPostAnswers({});
     setCurrentStep('profile');
@@ -265,13 +285,47 @@ export function App() {
         )}
 
         {/* 1. PARTICIPANT PROFILE DETAILS */}
-        {currentStep === 'profile' && (
+        {currentStep === 'profile' && !isGeneratingAi && (
           <ParticipantDetails
             topic={activeTopic}
-            onSelectTopic={(t) => setActiveTopicId(t)}
+            onSelectTopic={(t) => {
+              setActiveTopicId(t);
+              setTailoredTopic(null);
+            }}
             onSubmit={handleProfileSubmit}
             initialData={participant}
           />
+        )}
+
+        {/* AI TAILORING LOADING STATE */}
+        {currentStep === 'profile' && isGeneratingAi && (
+          <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-5 animate-fadeIn">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg animate-pulse text-2xl">
+              ✨
+            </div>
+            <h2 className="text-2xl font-extrabold text-slate-900">
+              {language === 'hi'
+                ? 'आपके लिए प्रश्न और कार्ड तैयार किए जा रहे हैं...'
+                : 'Tailoring Questions & Learning Cards...'}
+            </h2>
+            <p className="text-sm text-slate-600 max-w-md mx-auto">
+              {language === 'hi'
+                ? `Gemini AI आपकी उम्र (${participant.age || 22}) और पेशे (${participant.occupation || 'Student'}) के अनुसार प्री-टेस्ट, व्याख्या और पोस्ट-टेस्ट तैयार कर रहा है।`
+                : `Personalizing your Pre-Test, scientific explanations, and Post-Test for Age ${participant.age || 22} • ${participant.occupation || 'Student'}.`}
+            </p>
+          </div>
+        )}
+
+        {/* AI TAILORED BANNER */}
+        {['pretest', 'learn', 'posttest'].includes(currentStep) && tailoredTopic && aiProfileTag && (
+          <div className="max-w-3xl mx-auto px-4 pt-6 -mb-2">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold shadow-xs">
+              <span>✨ {aiProfileTag}</span>
+              <span className="text-emerald-600 font-semibold">
+                • {aiSource === 'gemini' ? 'Gemini AI Live' : 'AI Demographic Engine'}
+              </span>
+            </div>
+          </div>
         )}
 
         {/* 2. PRE-TEST (ONE QUESTION AT A TIME) */}

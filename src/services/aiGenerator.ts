@@ -460,7 +460,7 @@ Return ONLY valid JSON matching this exact schema:
   ]
 }
 
-Generate exactly 5 preTestQuestions, 3 learningCards explaining those concepts, and 5 postTestQuestions testing those exact concepts tailored to a ${age}-year-old ${occupation}.`;
+Generate exactly 4 preTestQuestions, 3 learningCards explaining those concepts, and 4 postTestQuestions testing those exact concepts tailored to a ${age}-year-old ${occupation}. Keep every field concise so it loads fast.`;
 
     const response = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
       method: 'POST',
@@ -470,6 +470,7 @@ Generate exactly 5 preTestQuestions, 3 learningCards explaining those concepts, 
         generationConfig: {
           temperature: 0.7,
           responseMimeType: 'application/json',
+          thinkingConfig: { thinkingBudget: 0 },
         },
       }),
     });

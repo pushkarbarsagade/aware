@@ -620,7 +620,7 @@ html_code = f"""<!DOCTYPE html>
   <div class="section-page">
     <h1 class="doc-heading">3. Educational Workflow &amp; Bilingual Access</h1>
     <p>
-      AWARE uses an active 4-step inquiry loop: <strong>(1) Anonymous Profile Onboarding</strong>, followed by <strong>(2) an 8-Question Diagnostic Pre-Test</strong>, <strong>(3) Interactive Scientific Explanations</strong>, and finally <strong>(4) a 5-Question Post-Test Retest</strong>. All questions and explanations are tailored directly according to each participant's <strong>age group, occupation, educational background, and selected challenge level</strong>, ensuring relevance across students, working professionals, homemakers, and older adults.
+      AWARE uses an active 4-step inquiry loop: <strong>(1) Anonymous Profile Onboarding</strong>, followed by <strong>(2) a Diagnostic Pre-Test</strong>, <strong>(3) Interactive Scientific Explanations</strong>, and finally <strong>(4) a Post-Test Retest</strong>. Using <strong>Gemini AI</strong>, all questions, learning cards, and post-tests are dynamically tailored according to each participant's <strong>age group, occupation, educational background, and challenge level</strong>, with a live loading indicator while personalizing. After completing the post-test, respondents can either review and retake the material or download a formal matte-black completion certificate.
     </p>
     <p>
       To reach a wider audience, the entire platform supports instant <strong>English and Hindi</strong> language switching, calculating each participant's net learning gain as <code>Post-Test % - Pre-Test %</code>.

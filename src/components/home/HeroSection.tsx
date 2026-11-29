@@ -47,6 +47,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {t('heroSubtitle')}
             </p>
 
+            {/* Explicit AI Age & Occupation Tailoring Banner */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-sky-50 to-emerald-50 border border-sky-200/80 text-slate-800 text-xs sm:text-sm font-semibold shadow-xs">
+              <Sparkles className="w-4 h-4 text-sky-600 shrink-0" />
+              <span>
+                {language === 'hi'
+                  ? 'Gemini AI द्वारा संचालित: सभी प्रश्न, व्याख्या और पोस्ट-टेस्ट आपकी उम्र और पेशे (Occupation) के अनुसार तैयार किए जाते हैं।'
+                  : 'Powered by Gemini AI: Questions, explanations & post-tests are dynamically tailored to your age and occupation.'}
+              </span>
+            </div>
+
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <button
                 onClick={onStartExploring}

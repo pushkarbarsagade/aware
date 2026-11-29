@@ -299,20 +299,25 @@ export function App() {
 
         {/* AI TAILORING LOADING STATE */}
         {currentStep === 'profile' && isGeneratingAi && (
-          <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-5 animate-fadeIn">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg animate-pulse text-2xl">
-              ✨
+          <div className="max-w-xl mx-auto px-4 py-24 text-center space-y-6 animate-fadeIn">
+            <div className="relative w-20 h-20 mx-auto flex items-center justify-center">
+              <div className="absolute inset-0 rounded-full border-4 border-emerald-100 border-t-emerald-600 animate-spin" />
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg animate-pulse text-xl font-bold">
+                AI
+              </div>
             </div>
-            <h2 className="text-2xl font-extrabold text-slate-900">
-              {language === 'hi'
-                ? 'आपके लिए प्रश्न और कार्ड तैयार किए जा रहे हैं...'
-                : 'Tailoring Questions & Learning Cards...'}
-            </h2>
-            <p className="text-sm text-slate-600 max-w-md mx-auto">
-              {language === 'hi'
-                ? `Gemini AI आपकी उम्र (${participant.age || 22}) और पेशे (${participant.occupation || 'Student'}) के अनुसार प्री-टेस्ट, व्याख्या और पोस्ट-टेस्ट तैयार कर रहा है।`
-                : `Personalizing your Pre-Test, scientific explanations, and Post-Test for Age ${participant.age || 22} • ${participant.occupation || 'Student'}.`}
-            </p>
+            <div className="space-y-2">
+              <h2 className="text-2xl font-extrabold text-slate-900">
+                {language === 'hi'
+                  ? 'आपका टेस्ट लोड हो रहा है...'
+                  : 'Your Personalized Test is Loading...'}
+              </h2>
+              <p className="text-sm text-slate-600 max-w-md mx-auto">
+                {language === 'hi'
+                  ? `Gemini AI आपकी उम्र (${participant.age || 22}) और पेशे (${participant.occupation || 'Student'}) के अनुसार प्रश्न, व्याख्या कार्ड और पोस्ट-टेस्ट तैयार कर रहा है।`
+                  : `Gemini AI is dynamically generating questions, explanations, and post-tests for Age ${participant.age || 22} • ${participant.occupation || 'Student'}.`}
+              </p>
+            </div>
           </div>
         )}
 

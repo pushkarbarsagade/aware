@@ -170,15 +170,37 @@ export const FinalResultCard: React.FC<FinalResultCardProps> = ({
           </div>
         </div>
 
-        {/* Analytical takeaway */}
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-          <p className="leading-relaxed">
-            {isHi
-              ? 'आपके परिणाम लेबल पढ़ने, शारीरिक तथ्यों और नागरिक जागरूकता में वास्तविक वृद्धि दर्शाते हैं। यह डेटा गुमनाम रूप से हमारे प्रभाव रजिस्टर में दर्ज किया जाएगा।'
-              : 'Your results show tangible growth in label reading, physiological facts, and civic awareness. This data will be logged anonymously into our community awareness impact register.'}
-          </p>
-        </div>
+        {/* Analytical takeaway or Low-Score Review Option */}
+        {postPercentage < 60 || improvementPct < 0 ? (
+          <div className="p-5 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <strong className="block text-amber-950">
+                {isHi ? 'दोबारा अभ्यास करने का विकल्प उपलब्ध है' : 'Want to go through the material again?'}
+              </strong>
+              <p className="leading-relaxed text-amber-800">
+                {isHi
+                  ? 'आपका स्कोर कम रहा, लेकिन आप नीचे से अपना प्रमाण-पत्र डाउनलोड कर सकते हैं या व्याख्या कार्ड दोबारा पढ़कर पुनः परीक्षा दे सकते हैं।'
+                  : 'Your post-test score was low, but you can still download your completion certificate below or review the learning cards and retake the test.'}
+              </p>
+            </div>
+            <button
+              onClick={onRetakeTopic}
+              className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-xs transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{isHi ? 'दोबारा पढ़ें और टेस्ट दें' : 'Go Through Again'}</span>
+            </button>
+          </div>
+        ) : (
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex items-start gap-3">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <p className="leading-relaxed">
+              {isHi
+                ? 'आपके परिणाम लेबल पढ़ने, शारीरिक तथ्यों और नागरिक जागरूकता में वास्तविक वृद्धि दर्शाते हैं। यह डेटा गुमनाम रूप से हमारे प्रभाव रजिस्टर में दर्ज किया जाएगा।'
+                : 'Your results show tangible growth in label reading, physiological facts, and civic awareness. This data will be logged anonymously into our community awareness impact register.'}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Digital Awareness Badge Certificate Card */}

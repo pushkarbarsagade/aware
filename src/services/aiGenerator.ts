@@ -2,12 +2,24 @@ import { LearningCard, ParticipantData, QuizQuestion, TopicConfig } from '../typ
 
 export interface TailoredTrackResult {
   topic: TopicConfig;
-  source: 'gemini' | 'smart-engine';
+  source: 'groq' | 'gemini' | 'smart-engine';
   profileTag: string;
 }
 
+const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
+const GROQ_MODEL = 'llama-3.3-70b-versatile';
 const GEMINI_ENDPOINT =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+
+function getGroqApiKey(): string {
+  const envKey = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GROQ_API_KEY;
+  if (envKey && envKey.trim()) return envKey.trim();
+  try {
+    return localStorage.getItem('aware_groq_api_key')?.trim() || '';
+  } catch {
+    return '';
+  }
+}
 
 function getGeminiApiKey(): string {
   const envKey = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_GEMINI_API_KEY;
@@ -387,8 +399,10 @@ export async function generateTailoredTrack(
       ? `उम्र ${age} • ${occupation} के लिए तैयार`
       : `Tailored for Age ${age} • ${occupation}`;
 
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
+  const groqKey = getGroqApiKey();
+  const geminiKey = getGeminiApiKey();
+
+  if (!groqKey && !geminiKey) {
     return {
       topic: buildSmartFallbackTrack(baseTopic, participant, language),
       source: 'smart-engine',
@@ -396,13 +410,12 @@ export async function generateTailoredTrack(
     };
   }
 
-  try {
-    const langInstruction =
-      language === 'hi'
-        ? 'Write ALL questions, options, explanations, and learning cards in natural, clear Hindi (Devanagari script).'
-        : 'Write ALL questions, options, explanations, and learning cards in clear, accessible English.';
+  const langInstruction =
+    language === 'hi'
+      ? 'Write ALL questions, options, explanations, and learning cards in natural, clear Hindi (Devanagari script).'
+      : 'Write ALL questions, options, explanations, and learning cards in clear, accessible English.';
 
-    const prompt = `You are an expert science educator for a Community Engagement Program (CEP) in India.
+  const prompt = `You are an expert science educator for a Community Engagement Program (CEP) in India.
 Generate a personalized awareness journey for a participant with:
 - Topic: ${baseTopic.title} (${baseTopic.id})
 - Age: ${age} years
@@ -462,57 +475,118 @@ Return ONLY valid JSON matching this exact schema:
 
 Generate exactly 4 preTestQuestions, 3 learningCards explaining those concepts, and 4 postTestQuestions testing those exact concepts tailored to a ${age}-year-old ${occupation}. Keep every field concise so it loads fast.`;
 
-    const response = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(apiKey)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
+  const isValidParsed = (parsed: any) =>
+    parsed &&
+    Array.isArray(parsed.preTestQuestions) &&
+    parsed.preTestQuestions.length >= 3 &&
+    Array.isArray(parsed.learningCards) &&
+    parsed.learningCards.length >= 2 &&
+    Array.isArray(parsed.postTestQuestions) &&
+    parsed.postTestQuestions.length >= 3;
+
+  // 1. Try Groq API first (ultra-fast inference)
+  if (groqKey) {
+    try {
+      const response = await fetch(GROQ_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${groqKey}`,
+        },
+        body: JSON.stringify({
+          model: GROQ_MODEL,
           temperature: 0.7,
-          responseMimeType: 'application/json',
-          thinkingConfig: { thinkingBudget: 0 },
-        },
-      }),
-    });
+          response_format: { type: 'json_object' },
+          messages: [
+            {
+              role: 'system',
+              content:
+                'You are an expert science educator. Respond strictly with valid JSON matching the requested schema.',
+            },
+            { role: 'user', content: prompt },
+          ],
+        }),
+      });
 
-    if (!response.ok) {
-      throw new Error(`Gemini API status ${response.status}`);
+      if (!response.ok) {
+        throw new Error(`Groq API status ${response.status}`);
+      }
+
+      const data = await response.json();
+      const rawText = data?.choices?.[0]?.message?.content;
+      if (!rawText) {
+        throw new Error('Empty Groq response');
+      }
+
+      const parsed = JSON.parse(rawText);
+      if (isValidParsed(parsed)) {
+        return {
+          topic: {
+            ...baseTopic,
+            preTestQuestions: parsed.preTestQuestions,
+            learningCards: parsed.learningCards,
+            postTestQuestions: parsed.postTestQuestions,
+          },
+          source: 'groq',
+          profileTag,
+        };
+      }
+      throw new Error('Incomplete Groq schema');
+    } catch (err) {
+      console.warn('Groq API failed, checking Gemini or fallback:', err);
     }
-
-    const data = await response.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) {
-      throw new Error('Empty Gemini response');
-    }
-
-    const parsed = JSON.parse(rawText);
-    if (
-      Array.isArray(parsed.preTestQuestions) &&
-      parsed.preTestQuestions.length >= 3 &&
-      Array.isArray(parsed.learningCards) &&
-      parsed.learningCards.length >= 2 &&
-      Array.isArray(parsed.postTestQuestions) &&
-      parsed.postTestQuestions.length >= 3
-    ) {
-      return {
-        topic: {
-          ...baseTopic,
-          preTestQuestions: parsed.preTestQuestions,
-          learningCards: parsed.learningCards,
-          postTestQuestions: parsed.postTestQuestions,
-        },
-        source: 'gemini',
-        profileTag,
-      };
-    }
-
-    throw new Error('Incomplete Gemini schema');
-  } catch (err) {
-    console.warn('Using smart demographic fallback engine:', err);
-    return {
-      topic: buildSmartFallbackTrack(baseTopic, participant, language),
-      source: 'smart-engine',
-      profileTag,
-    };
   }
+
+  // 2. Try Gemini API if configured
+  if (geminiKey) {
+    try {
+      const response = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(geminiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: 'application/json',
+            thinkingConfig: { thinkingBudget: 0 },
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Gemini API status ${response.status}`);
+      }
+
+      const data = await response.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) {
+        throw new Error('Empty Gemini response');
+      }
+
+      const parsed = JSON.parse(rawText);
+      if (isValidParsed(parsed)) {
+        return {
+          topic: {
+            ...baseTopic,
+            preTestQuestions: parsed.preTestQuestions,
+            learningCards: parsed.learningCards,
+            postTestQuestions: parsed.postTestQuestions,
+          },
+          source: 'gemini',
+          profileTag,
+        };
+      }
+
+      throw new Error('Incomplete Gemini schema');
+    } catch (err) {
+      console.warn('Gemini API failed, using smart fallback:', err);
+    }
+  }
+
+  // 3. Smart demographic fallback if no live AI key succeeded
+  return {
+    topic: buildSmartFallbackTrack(baseTopic, participant, language),
+    source: 'smart-engine',
+    profileTag,
+  };
 }

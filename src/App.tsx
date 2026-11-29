@@ -71,7 +71,7 @@ export function App() {
   const { language } = useLanguage();
   const [tailoredTopic, setTailoredTopic] = useState<TopicConfig | null>(null);
   const [aiProfileTag, setAiProfileTag] = useState<string>('');
-  const [aiSource, setAiSource] = useState<'gemini' | 'smart-engine'>('smart-engine');
+  const [aiSource, setAiSource] = useState<'groq' | 'gemini' | 'smart-engine'>('smart-engine');
   const [isGeneratingAi, setIsGeneratingAi] = useState<boolean>(false);
 
   const baseTopic = getLocalizedTopic(activeTopicId, language);
